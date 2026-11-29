@@ -850,7 +850,7 @@ stufen("Zwei Optionen", "A", "Wir könnten dich jetzt allein lassen. Option 1: a
                karte("Du wirst jemand, der 2027 sein erfolgreichstes Jahr erlebt.", "Nutze die Wochen vor Weihnachten und baue mit uns gemeinsam dein KI-Content-System auf.", "mint", "Option 2", sichtbar=k >= 2, size=46), gap=40))
 
 scheitern = ["Wissen sammeln statt Reihenfolge: noch ein Kurs, noch ein Tool.", "Ohne System nach Lust und Laune Beiträge posten.",
-             "Keine klare Zielgruppe, kein klares Angebot.", "Alles gleichzeitig probieren und nichts durchziehen.",
+             "Nur auf Reichweite schauen: viele Likes, aber keine Anfragen.", "Alles gleichzeitig probieren und nichts durchziehen.",
              "Den Start verschieben: Aus „mach ich im Januar“ wird Sommer, wird nie.", "Allein: niemand sagt dir, wo du falsch abbiegst."]
 stufen("Woran es scheitert", "A", "Woran es meistens scheitert. Jeder Punkt ist ein Grund für Option 2.", 7,
        lambda k: eyebrow("Aus über 250 begleiteten Kunden wissen wir", CORAL) + h2(f"{hell('Woran es')} {c('meistens scheitert.')}", 84) + nummern(scheitern, k - 1, CORAL))
@@ -1738,6 +1738,7 @@ ABLAUF = [
     ("Kundenbeispiel · Technik", "alle"), ("Bedienen ist leicht", "alle"),
     # 8. Vertrauensbrücke (wie 27.10.)
     ("Wer wir sind", "alle"), ("Zertifiziert", "alle"), ("First Mover · Chance", "alle"), ("First Mover", "alle"),
+    ("Reichweite", "alle"),
     # 9. Pitch (wie 27.10., Angebot noch nicht neu)
     ("Ein weiteres Jahr", "alle"), ("Zwei Optionen", "alle"), ("Woran es scheitert", "alle"), ("Ergebnis zuerst", "alle"),
     ("Der Weg", "alle"), ("Stimmen · Umsetzungsbegleitung", "alle"), ("Einmal aufbauen", "alle"),
