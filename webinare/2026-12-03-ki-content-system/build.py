@@ -420,15 +420,16 @@ def stimme(key):
             f'<div style="font-size:23px;line-height:1.35;color:#8C8780">{r(key, "zusatz") or r(key, "rolle")}</div></div>')
 
 
-neu("Social Proof früh", "A", f"Social Proof gleich am Anfang. Über 250 Selbstständige haben mit uns ihre Kundengewinnung aufgebaut. Ein paar davon: {r('florian', 'name')}, {r('rebecca', 'name')}, {r('bettina', 'name')}, {r('caro_moritz', 'name')}, {r('barbara', 'name')}. Sie saßen vor einigen Monaten genau da, wo du heute sitzt.",
+neu("Social Proof früh", "A", f"Social Proof gleich am Anfang. Über 250 Selbstständige haben mit uns ihre Kundengewinnung aufgebaut. Ein paar davon: {r('florian', 'name')}, {r('rebecca', 'name')}, {r('caro_moritz', 'name')}, {r('barbara', 'name')}, {r('sandra_dirk', 'name')}. Sie saßen vor einigen Monaten genau da, wo du heute sitzt.",
     h2(f"Über {m('250 Coaches, Berater, B2B-Dienstleister')} erfolgreich in ihrem Business begleitet.", 70)
     + sub(hell("Viele von ihnen saßen vor ein paar Monaten genau da, wo du heute sitzt."), 32, 20)
-    + f'<div style="margin-top:40px;flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:20px">{"".join(stimme(k) for k in ("florian", "rebecca", "bettina", "caro_moritz", "barbara"))}</div>')
+    + f'<div style="margin-top:40px;flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:20px">{"".join(stimme(k) for k in ("florian", "rebecca", "caro_moritz", "barbara", "sandra_dirk"))}</div>')
 
-stufen("Umfrage 1", "M", "Umfrage im Chat. Antworten vorlesen.", 2,
+# Alex 30.11.: LinkedIn den anderen Plattformen gegenüberstellen, statt nach Sicherheit zu fragen
+stufen("Umfrage 1", "M", "Umfrage im Chat: Wo hast du deinen letzten Kunden kennengelernt? LinkedIn, Instagram, TikTok oder Facebook, Empfehlung oder offline. Antworten vorlesen. So vergleicht der Chat LinkedIn selbst mit den anderen Plattformen.", 2,
        lambda k: eyebrow("Umfrage im Chat")
-       + h2(f"Wie sicher bist du, dass LinkedIn für dich die richtige Plattform ist, um Kunden zu gewinnen, {tuerkis('wenn du weißt, wie?')}", 72, 30)
-       + antworten(["Sehr sicher", "Eher sicher", "Unsicher", "Gar nicht"], sichtbar=k >= 2), STIL_MITTE)
+       + h2(f"Wo hast du deinen {tuerkis('letzten Kunden')} kennengelernt?", 84, 30)
+       + antworten(["LinkedIn", "Instagram", "TikTok oder Facebook", "Empfehlung oder offline"], sichtbar=k >= 2), STIL_MITTE)
 
 neu("Umfrage 2", "M", "Zweite Umfrage. Die Antworten sind unsere Einwand-Landkarte für den Rest des Webinars.",
     eyebrow("Umfrage im Chat")
