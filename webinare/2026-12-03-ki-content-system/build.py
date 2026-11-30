@@ -1593,25 +1593,122 @@ neu("Platzhalter Einstieg", "A", "Platzhalter. Hier gehört noch etwas hin, an d
 neu("Klingt nach KI", "A", "Der größte Einwand: Das klingt doch alles nach KI.",
     zitat(f"„Das klingt doch alles {c('nach KI.')}“", 110), STIL_MITTE)
 
-stufen("Bei diesen schon", "A", "Stimmt. Bei diesen Beiträgen schon. Zwei, drei typische KI-Beiträge zeigen, Absender unkenntlich.", 2,
+# ---- Beitrags-Mockups (Texte Alex 30.11.: echte Beiträge aus dem Signature Content System, KI-Beispiele nachgestellt) ----
+import html as _html
+ALEX_FOTO = WURZEL / "assets" / "hosts" / "alex.png"
+
+
+def beitrag(text, autor=True, size=20):
+    """LinkedIn-Beitrag als Mockup: heller Kasten wie ein Screenshot, Text oben, unten abgeschnitten mit „… mehr“.
+    autor=True zeigt Alex, autor=False einen unkenntlichen Absender."""
+    if autor:
+        avatar = (f'<img src="{bild(ALEX_FOTO, 160)}" alt="" style="width:58px;height:58px;border-radius:50%;object-fit:cover;'
+                  f'object-position:top;background:#DCE6E4;flex:0 0 auto">')
+        name = ('<div><div style="font-size:21px;font-weight:700;color:#1D1D1B">Alex Osterried</div>'
+                '<div style="font-size:16px;color:#666666">Founder Unternehmensathleten®</div></div>')
+    else:
+        avatar = '<div style="width:58px;height:58px;border-radius:50%;background:#C9C9C9;flex:0 0 auto"></div>'
+        name = ('<div style="display:flex;flex-direction:column;gap:8px"><div style="width:170px;height:16px;border-radius:8px;background:#C9C9C9"></div>'
+                '<div style="width:230px;height:12px;border-radius:6px;background:#DDDDDD"></div></div>')
+    absaetze = "".join(f'<p style="margin:0 0 {round(size * .55)}px">{_html.escape(z) or "&nbsp;"}</p>' for z in text.strip().split("\n"))
+    return (f'<div style="flex:1;min-height:0;background:#FFFFFF;border-radius:18px;padding:24px 26px 18px;display:flex;flex-direction:column;'
+            f'gap:16px;box-shadow:0 20px 60px -30px rgba(0,0,0,.8);font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif">'
+            f'<div style="display:flex;align-items:center;gap:14px">{avatar}{name}</div>'
+            f'<div style="position:relative;flex:1;min-height:0;overflow:hidden;font-size:{size}px;line-height:1.38;color:#1D1D1B">{absaetze}'
+            f'<div style="position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(rgba(255,255,255,0),#FFFFFF)"></div></div>'
+            f'<div style="font-size:17px;color:#666666;text-align:right">… mehr anzeigen</div></div>')
+
+
+KI_BEISPIELE = ["""Erfolg ist kein Zufall. 💪
+Er ist das Ergebnis täglicher Gewohnheiten.
+Die erfolgreichsten Unternehmer haben eines gemeinsam: Sie investieren in sich selbst.
+Hier sind 5 Gewohnheiten, die mein Leben verändert haben:
+1️⃣ Früh aufstehen 🌅
+2️⃣ Täglich lesen 📚
+3️⃣ Sport treiben 🏃
+4️⃣ Dankbarkeit praktizieren 🙏
+5️⃣ Klare Ziele setzen 🎯
+Welche Gewohnheit würdest du ergänzen? 👇
+#Mindset #Erfolg #Leadership #Motivation""",
+"""Ich habe 10 Jahre gebraucht, um das zu verstehen.
+Kunden kaufen keine Produkte. Sie kaufen Vertrauen. 🤝
+Und Vertrauen entsteht nicht über Nacht.
+Es entsteht durch:
+➡️ Konsistenz
+➡️ Ehrlichkeit
+➡️ Echten Mehrwert
+Die Wahrheit ist: Wer heute nicht in Beziehungen investiert, hat morgen keine Kunden.
+Stimmst du zu?
+♻️ Teile diesen Beitrag, wenn er dir geholfen hat.""",
+"""Die Zukunft ist jetzt. 🤖
+KI wird deinen Job nicht ersetzen. Aber jemand, der KI nutzt, wird es.
+In einer sich ständig wandelnden Welt ist Anpassungsfähigkeit die wichtigste Fähigkeit überhaupt.
+Die Frage ist nicht OB, sondern WIE du KI einsetzt.
+Bist du bereit für den Wandel? 🚀
+#KI #Zukunft #Innovation #Transformation #Leadership"""]
+
+KI_OHNE_KONTEXT = """🚀 KI im Outreach: Fluch oder Segen?
+In der heutigen digitalen Welt verändert Künstliche Intelligenz die Art und Weise, wie wir Kunden gewinnen, grundlegend.
+Doch viele schöpfen ihr Potenzial noch nicht aus. 🤔
+Hier sind 3 Tipps für erfolgreichen Outreach mit KI:
+✅ Personalisierung ist der Schlüssel
+✅ Authentizität bewahren
+✅ Den Mehrwert in den Fokus stellen
+Am Ende gilt: KI ist ein Werkzeug, aber der Mensch macht den Unterschied. 💡
+#KI #Outreach #Vertrieb #LinkedIn"""
+
+# Alex, veröffentlicht 17.06.2026, mit dem System erstellt
+ALEX_OUTREACH = """Du nutzt KI für deinen Outreach.
+Das ist genau dein Problem.
+Ich sehe es täglich.
+Coaches, die ChatGPT ihre DMs schreiben lassen.
+Berater, die KI-Tools für "personalisierte" Kaltakquise einsetzen.
+Dienstleister, die sich fragen, warum niemand antwortet.
+(Und ich hoffe jedes Mal, dass es ein Witz ist.)
+KI macht schlechten Outreach nicht besser.
+KI macht schlechten Outreach nur schneller schlecht."""
+
+# Alex, veröffentlicht 11.09.2026, mit dem System erstellt
+ALEX_SELBSTBILD = """Ich habe an Funnels geschraubt.
+An meiner Positionierung gefeilt.
+Preise verändert.
+Mehr Content produziert.
+Und noch eine Strategie getestet.
+Und ja, es lief. Irgendwie.
+Aber es war zäh. Anstrengend.
+Heute weiß ich: Ich habe am falschen Engpass optimiert."""
+
+# Alex, veröffentlicht 08.10.2026, von Hand geschrieben (Auflösung im Quiz)
+ALEX_MEDITATION = """Diese Woche habe ich versucht jeden Morgen zu meditieren.
+Bis jetzt habe ich kein einziges Mal meditiert.
+Und genau das beschreibt meinen aktuellen Zustand wahrscheinlich besser als jeder durchdachte LinkedIn-Post.
+Ich will gerade wieder schreiben.
+Ich will wieder sichtbar werden.
+Ich will wieder reinfinden."""
+
+
+def mit_label(text_label, farbe, inhalt, sichtbar=True):
+    return (f'<div style="{"" if sichtbar else "visibility:hidden;"}flex:1;min-width:0;display:flex;flex-direction:column;gap:14px">'
+            f'<div style="{MONO}font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:{farbe}">{text_label}</div>{inhalt}</div>')
+
+
+stufen("Bei diesen schon", "A", "Stimmt. Bei diesen Beiträgen schon. Drei typische KI-Beiträge, nachgestellt, kein echter Absender. Emojis, Listen, Floskeln, Frage am Ende. Austauschbar.", 2,
        lambda k: eyebrow("Ehrlich gesagt", CORAL) + h2(f"Stimmt. {c('Bei diesen Beiträgen schon.')}", 84)
-       + f'<div style="{unsichtbar(k >= 2)}flex:0 0 auto;display:flex;gap:28px;margin-top:50px;height:440px">'
-       + "".join(offen(f"Negativbeispiel {i}: typischer KI-Beitrag, Absender unkenntlich", "1", 22) for i in (1, 2, 3)) + "</div>")
+       + f'<div style="{unsichtbar(k >= 2)}flex:0 0 auto;display:flex;gap:28px;margin-top:50px;height:560px">'
+       + "".join(beitrag(t, autor=False) for t in KI_BEISPIELE) + "</div>")
 
 neu("Kennt dich nicht", "A", "Das Problem ist nicht die KI. Sie kennt dich nur nicht.",
     zitat(f"Das Problem ist nicht die KI. {m('Sie kennt dich nur nicht.')}", 96), STIL_MITTE)
 
-stufen("Gleiche KI", "A", "Gleiche KI, gleiches Thema: zwei völlig verschiedene Beiträge. Erst der eine, dann der andere. Fertige Beispiele, keine Live-Demo.", 2,
+stufen("Gleiche KI", "A", "Gleiche KI, gleiches Thema: zwei völlig verschiedene Beiträge. Links eine KI, die mich nicht kennt. Rechts mein Beitrag vom Juni, mit dem System geschrieben. Keine Live-Demo.", 2,
        lambda k: eyebrow("Gleiche KI, gleiches Thema") + h2(f"Zwei {m('völlig verschiedene')} Beiträge.", 84)
-       + reihe(offen("Vorher: Beitrag von einer KI, die dich nicht kennt (fertiger Screenshot)", "1", 24),
-               f'<div style="flex:1;display:flex;{unsichtbar(k >= 2)}">'
-               + offen("Nachher: gleiches Thema, KI kennt dich (fertiger Screenshot)", "1", 24) + "</div>", hoehe=BOX_H))
+       + reihe(mit_label("Vorher · KI kennt dich nicht", CORAL, beitrag(KI_OHNE_KONTEXT, autor=False)),
+               mit_label("Nachher · KI kennt dich", MINT, beitrag(ALEX_OUTREACH), sichtbar=k >= 2), hoehe=600, top=44))
 
-neu("Quiz · Von Hand", "A", "Quiz im Chat: Welcher davon ist von Hand geschrieben? Antworten abwarten, dann auflösen.",
+neu("Quiz · Von Hand", "A", "Quiz im Chat: Welcher davon ist von Hand geschrieben? Antworten abwarten. Auflösung: Nur Beitrag 2 ist von Hand. 1 und 3 hat das System geschrieben, mit meiner Stimme. Genau darum geht es heute.",
     eyebrow("Frage in den Chat") + h2(f"Welcher davon ist {m('von Hand geschrieben?')}", 84)
-    + reihe(*[f'<div style="flex:1;display:flex;flex-direction:column;gap:14px"><div style="{MONO}font-size:22px;color:{MINT}">BEITRAG {i}</div>'
-              + offen(f"Fertiger Beitrag {i} (Screenshot)", "1", 22) + "</div>" for i in (1, 2, 3)], hoehe=440)
-    + f'<div style="margin-top:30px;font-size:32px;color:#B4AFA6">Tippe die Zahl {hell("1–3")} für deine Antwort in den Chat.</div>')
+    + reihe(*[mit_label(f"Beitrag {i}", MINT, beitrag(t, size=19)) for i, t in ((1, ALEX_SELBSTBILD), (2, ALEX_MEDITATION), (3, ALEX_OUTREACH))], hoehe=540, top=40)
+    + f'<div style="margin-top:26px;font-size:32px;color:#B4AFA6">Tippe die Zahl {hell("1–3")} für deine Antwort in den Chat.</div>')
 
 stufen("Nicht im Prompt", "A", "Der Unterschied liegt nicht im Prompt. Der Unterschied liegt in dem, was die KI über dich weiß.", 2,
        lambda k: eyebrow("Der Unterschied") + h2(f"Der Unterschied liegt {c('nicht im Prompt.')}", 96, 30)
