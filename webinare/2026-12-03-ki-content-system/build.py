@@ -142,12 +142,11 @@ def live_badge(t="Live-Demo"):
 REF_DATEI = WURZEL / "deck" / "referenzen" / "lps-referenzen.json"
 REF_REIHE = ["florian", "rebecca", "bettina", "caro_moritz", "barbara", "christine", "thorsten", "sandra_dirk", "chat", "jeanette"]
 KUNDEN_BILD = WURZEL / "deck" / "referenzen" / "fotos" / "kunden-avatare.png"   # echte Kunden: nur lokal
-if PRIVAT and REF_DATEI.exists():
-    REF = json.loads(REF_DATEI.read_text(encoding="utf-8"))
-else:
-    REF = {k: {"name": f"[Referenz {i}]", "rolle": "[Rolle]", "ergebnis": "[Ergebnis]", "zusatz": "[Zeitraum]",
+REF = {k: {"name": f"[Referenz {i}]", "rolle": "[Rolle]", "ergebnis": "[Ergebnis]", "zusatz": "[Zeitraum]",
                "zitat": "[Zitat]", "hebel": "[Der Hebel]", "vorher": "[vorher]", "heute": "[heute]", "nachsatz": "[Nachsatz]"}
            for i, k in enumerate(REF_REIHE, 1)}
+if PRIVAT and REF_DATEI.exists():
+    REF.update(json.loads(REF_DATEI.read_text(encoding="utf-8")))
 
 
 def r(key, feld):
@@ -436,10 +435,13 @@ neu("Umfrage 2", "M", "Zweite Umfrage. Die Antworten sind unsere Einwand-Landkar
     + h2(f"Was hält dich bei Kundengewinnung auf LinkedIn {c('aktuell am meisten zurück?')}", 76, 30)
     + antworten(["Zeit", "Wissen", "Technik", "Geld", "Ich weiß nicht, wo ich anfangen soll"], CORAL), STIL_MITTE)
 
-chaos = [("KI-Content überall", 4, 4, -4), ("Reichweite sinkt", 40, 0, 3), ("Vernetzt und sofort gepitcht", 66, 8, -2),
-         ("Der Feed langweilt", 10, 32, 5), ("„Lass uns mal telefonieren“", 42, 28, 2), ("Noch ein Carousel", 78, 36, -3),
-         ("Synergieeffekte besprechen", 4, 60, -2), ("Kaum noch Reichweiten", 40, 58, 3), ("LinkedIn wird zu Facebook", 66, 66, -3)]
-stufen("LinkedIn ist tot?", "A", "Der Elefant im Raum. Viele haben LinkedIn schon totgesagt. KI flutet den Feed, Reichweiten sinken, bei jeder Vernetzung kommt die nächste Pitch-Nachricht.", 4,
+# Ergänzt 30.11. um die „Gedanken über LinkedIn“ aus dem Growth Brand Workshop (Ulrike Röseberg, 24.11.)
+chaos = [("KI-Content überall", 3, 0, -4), ("Reichweite sinkt", 38, 2, 3), ("Vernetzt und sofort gepitcht", 63, 0, -2),
+         ("Der Feed langweilt", 8, 22, 5), ("„Lass uns mal telefonieren“", 38, 24, 2), ("Noch ein Carousel", 76, 22, -3),
+         ("Synergieeffekte besprechen", 2, 46, -2), ("Der Algorithmus mag mich nicht", 36, 48, 3), ("LinkedIn wird zu Facebook", 72, 46, -3),
+         ("Zeitfresser", 10, 72, 3), ("Ständig neue Updates", 32, 74, -2), ("Selbstdarstellungsforum", 56, 70, 2), ("Meine Zielgruppe ist hier nicht", 2, 92, -1)]
+chaos[-1] = ("Meine Zielgruppe ist hier nicht", 58, 92, -2)
+stufen("LinkedIn ist tot?", "A", "Der Elefant im Raum. Viele haben LinkedIn schon totgesagt. KI flutet den Feed, Reichweiten sinken, bei jeder Vernetzung kommt die nächste Pitch-Nachricht. Der Algorithmus mag mich nicht. Ein Zeitfresser, ständig neue Updates, ein Selbstdarstellungsforum. Und meine Zielgruppe ist hier sowieso nicht.", 6,
        lambda k: h2(f'<span style="color:#F4F2EC">LinkedIn ist</span> {c("tot?!")}', 110) + blasen(chaos, 3 * (k - 1)))
 
 neu("Du hast viel probiert", "M", "Vorerfahrungen ansprechen. Ihr habt schon Workshops, Coachings und Programme gekauft. Und am Ende wollte euch wieder jemand was verkaufen. Das hat einen Grund.",
@@ -523,7 +525,13 @@ def punkte_ersetzen(html, zeichen, texte):
 _i = d._index("Für wen das ist")
 d.folien[_i] = punkte_ersetzen(punkte_ersetzen(d.folien[_i], "✓", FUER_DICH), "✕", NICHT_FUER_DICH)
 d.notes("Für wen das ist", "Für wen ist das heute? Wenn du an Content glaubst, aber keine Zeit hast. Oder wenn du schon Content machst, aber viel Zeit brauchst und keine Ergebnisse siehst. Wenn du dich mit KI schon beschäftigt hast, aber noch kein System hast. Egal welche Branche, als Personenmarke. Nicht für dich: wenn du schon ein fertiges System hast, wenn du nur auf den einen Prompt wartest, wenn du für eine Marke oder einen Shop postest, oder wenn Technik dich komplett überfordert.")
-FOLGE.append((d.folien[0], "A"))
+# Punkt für Punkt einblenden (Alex 30.11.): erst Überschrift, dann jeder Haken und jedes Kreuz einzeln
+_punkte = list(re.finditer(r'<div([^>]*)>\s*<span[^>]*>[✓✕]</span>', d.folien[0]))
+for _n in range(len(_punkte) + 1):
+    _html = d.folien[0]
+    for _m in reversed(_punkte[_n:]):
+        _html = _html[:_m.start(1)] + _m.group(1).replace('style="', 'style="visibility:hidden;', 1) + _html[_m.end(1):]
+    FOLGE.append((_html, "A"))
 
 neu("Warum jetzt · Jahresende", "M", "Wer im Januar sicher ins neue Jahr starten will, baut sein System jetzt. Bis Weihnachten steht es. Nicht im Januar, wenn alle Vorsätze fassen.",
     eyebrow("Warum jetzt") + h2(f"Bis Weihnachten bauen. Im Januar {m('sicher starten.')}", 84)
@@ -891,7 +899,7 @@ def punkt_sechs_rot(html):
 
 # First Mover (Infos von unternehmensathleten.com/ki-content-system/first-mover/)
 first_mover = [f"{w('8 Wochen live:')} Nach dem Webinar bauen wir das System Woche für Woche gemeinsam auf.",
-               f"{w('Done-With-You:')} Für dein Business, nicht als Theorie. Du setzt um, während wir dabei sind.",
+               f"{w('Done-With-You:')} Direkt an deinem Business. Du setzt um, während wir dabei sind.",
                f"{w('Exklusive Peer-Group:')} Du arbeitest mit maximal 9 anderen First Movern zusammen.",
                f"{w('Deine Fragen zählen:')} Sie fließen direkt in unsere neue Masterclass ein.",
                f"{w('Dankeschön:')} Die fertige Masterclass bekommst du kostenfrei."]
@@ -1182,12 +1190,12 @@ stufen("Chance · Umfrage", "M", "Deshalb noch eine Frage: Wie groß siehst du a
        + antworten(["Riesig", "Groß", "Eher klein", "Weiß ich nicht"], sichtbar=k >= 2)
        + f'<div style="margin-top:50px;{"" if k >= 3 else "visibility:hidden"}">' + pille("Egal, wie du sie siehst: Dein Mitbewerb nutzt sie.", CORAL) + "</div>", STIL_MITTE)
 
-stufen("KI ersetzt nichts", "A", "Und damit meinen wir nicht, dass du alles an die KI auslagern sollst. Du kannst mit KI auf Knopfdruck LinkedIn mit Content überschwemmen. Dann hast du enorm viel Müll ohne Resonanz. Zweites Beispiel kommt noch. KI kann nicht ersetzen, was nicht vorhanden ist.", 4,
+stufen("KI ersetzt nichts", "A", "Damit meinen wir nicht, dass du alles an die KI auslagerst. Du kannst mit KI auf Knopfdruck LinkedIn mit Content überschwemmen. Dann hast du enorm viel Müll ohne Resonanz. Oder du lässt dir deine Positionierung per Prompt schreiben. Dann klingst du wie alle anderen, weil die KI nicht weiß, wofür du stehst. KI verstärkt nur, was schon da ist.", 4,
        lambda k: eyebrow("Aber Vorsicht", CORAL)
-       + f'<div style="{"" if k >= 4 else "visibility:hidden"}">' + h2(f"{hell('KI kann nicht ersetzen,')} {c('was nicht vorhanden ist.')}", 84) + "</div>"
+       + f'<div style="{"" if k >= 4 else "visibility:hidden"}">' + h2(f"{hell('KI verstärkt nur,')} {c('was schon da ist.')}", 84) + "</div>"
        + reihe(karte('<span style="display:block;min-height:2.5em">Content auf Knopfdruck</span>', "Enorm viel Müll, der keine Resonanz erzeugt." if k >= 3 else "", "coral", size=42),
                f'<div style="flex:1;display:flex;{unsichtbar(k >= 2)}">'
-               + offen("Zweites Beispiel statt „Online-Kurs an einem Wochenende“ (kommt noch)", "1", 26) + "</div>",
+               + karte('<span style="display:block;min-height:2.5em">Positionierung per Prompt</span>', "Austauschbar. Die KI weiß nicht, wofür du stehst." if k >= 3 else "", "coral", size=42) + "</div>",
                gap=36, top=44, hoehe=BOX_H), STIL_MITTE)
 
 stufen("Heute 2027", "M", "Heute zeigen wir dir, wie du mit LinkedIn in 2027 Kunden gewinnst. Drei Punkte, einzeln einblenden.", 4,
@@ -1522,19 +1530,19 @@ stufen("Content bringt Kunden", "A", "Wichtig für unseren Titel, wir haben dami
        + f'<span style="font-size:32px;line-height:1.35;color:#B4AFA6">Bei über {w("250 Coaches, Beratern und B2B-Dienstleistern")}<br>täglich im Einsatz.</span></div>')
 
 
-mitnehmen = ["Warum KI auf LinkedIn gerade alles auf null setzt.", "Wie KI nach dir klingt und nicht nach KI.",
+mitnehmen = ["Warum KI auf LinkedIn gerade alles auf null setzt.", "Wie KI nach dir klingt.",
              "Warum es ein Vorteil ist, wenn du mit KI noch nie gearbeitet hast."]
-stufen("Was du heute mitnimmst", "M", "Was du heute mitnimmst. Erstens: Warum KI auf LinkedIn gerade alles auf null setzt. Zweitens: Wie KI nach dir klingt und nicht nach KI. Drittens: Warum es ein Vorteil ist, wenn du mit KI noch nie gearbeitet hast. Jeden Punkt einzeln einblenden.", 4,
+stufen("Was du heute mitnimmst", "M", "Was du heute mitnimmst. Erstens: Warum KI auf LinkedIn gerade alles auf null setzt. Zweitens: Wie KI nach dir klingt. Drittens: Warum es ein Vorteil ist, wenn du mit KI noch nie gearbeitet hast. Jeden Punkt einzeln einblenden.", 4,
        lambda k: eyebrow("Bevor wir starten") + h2(f"Was du heute {m('mitnimmst.')}", 84)
        + reihe(*[karte(tt, "", "mint", lab, sichtbar=k > j + 1, size=44)
                  for j, (lab, tt) in enumerate(zip(["Erstens", "Zweitens", "Drittens"], mitnehmen))], hoehe=BOX_H))
 
 # ---- Teil 1 · So wirkt Content (Vorlage Michael 22.11.2026) ------------------------------------------------
 # Aufgabe: Content hat das Potenzial, Kunden zu bringen, wenn ich weiß, wie.
-stufen("Likes, keine Kunden", "M", "Mein Content bringt Likes, aber keine Kunden. Das liegt selten am einzelnen Beitrag. Es liegt daran, dass alle Beiträge dasselbe tun.", 2,
+stufen("Likes, keine Kunden", "M", "Mein Content bringt Likes, aber keine Kunden. Meistens tun alle deine Beiträge dasselbe.", 2,
        lambda k: zitat(f"„Mein Content bringt Likes, aber {c('keine Kunden.')}“", 88)
        + f'<div style="{unsichtbar(k >= 2)}">'
-       + sub(f"Das liegt selten am einzelnen Beitrag. {w('Es liegt daran, dass alle Beiträge dasselbe tun.')}", 42, 50) + "</div>", STIL_MITTE)
+       + sub(f"Meistens {w('tun alle deine Beiträge dasselbe.')}", 42, 50) + "</div>", STIL_MITTE)
 
 aufgaben = [("Reichweite", "Menschen, die dich noch nicht kennen, werden auf dich aufmerksam."),
             ("Vertrauen", "Menschen, die dich kennen, trauen dir die Lösung zu."),
@@ -1604,19 +1612,39 @@ def beitrag(text, autor=True, size=20):
     if autor:
         avatar = (f'<img src="{bild(ALEX_FOTO, 160)}" alt="" style="width:58px;height:58px;border-radius:50%;object-fit:cover;'
                   f'object-position:top;background:#DCE6E4;flex:0 0 auto">')
-        name = ('<div><div style="font-size:21px;font-weight:700;color:#1D1D1B">Alex Osterried</div>'
-                '<div style="font-size:16px;color:#666666">Founder Unternehmensathleten®</div></div>')
+        name = ('<div style="flex:1;min-width:0"><div style="font-size:21px;font-weight:600;color:#1D1D1B">Alex Osterried <span style="font-weight:400;color:#666666">• 1.</span></div>'
+                '<div style="font-size:16px;color:#666666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Founder Unternehmensathleten® | Unternehmertum ist Leistungssport</div>'
+                '<div style="font-size:15px;color:#666666">1 Wo. • 🌐</div></div>')
     else:
         avatar = '<div style="width:58px;height:58px;border-radius:50%;background:#C9C9C9;flex:0 0 auto"></div>'
-        name = ('<div style="display:flex;flex-direction:column;gap:8px"><div style="width:170px;height:16px;border-radius:8px;background:#C9C9C9"></div>'
-                '<div style="width:230px;height:12px;border-radius:6px;background:#DDDDDD"></div></div>')
+        name = ('<div style="flex:1;display:flex;flex-direction:column;gap:7px"><div style="width:170px;height:16px;border-radius:8px;background:#C9C9C9"></div>'
+                '<div style="width:230px;height:12px;border-radius:6px;background:#DDDDDD"></div><div style="font-size:15px;color:#666666">2 Tg. • 🌐</div></div>')
     absaetze = "".join(f'<p style="margin:0 0 {round(size * .55)}px">{_html.escape(z) or "&nbsp;"}</p>' for z in text.strip().split("\n"))
     return (f'<div style="flex:1;min-height:0;background:#FFFFFF;border-radius:18px;padding:24px 26px 18px;display:flex;flex-direction:column;'
             f'gap:16px;box-shadow:0 20px 60px -30px rgba(0,0,0,.8);font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif">'
-            f'<div style="display:flex;align-items:center;gap:14px">{avatar}{name}</div>'
+            f'<div style="display:flex;align-items:flex-start;gap:12px">{avatar}{name}'
+            f'<div style="display:flex;align-items:center;gap:14px;flex:0 0 auto"><span style="font-size:19px;font-weight:600;color:#0A66C2">+ Folgen</span>'
+            f'<span style="font-size:24px;color:#666666;letter-spacing:1px">···</span></div></div>'
             f'<div style="position:relative;flex:1;min-height:0;overflow:hidden;font-size:{size}px;line-height:1.38;color:#1D1D1B">{absaetze}'
             f'<div style="position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(rgba(255,255,255,0),#FFFFFF)"></div></div>'
-            f'<div style="font-size:17px;color:#666666;text-align:right">… mehr anzeigen</div></div>')
+            f'<div style="font-size:17px;color:#666666;text-align:right;margin-top:-8px">… mehr</div>'
+            f'<div style="display:flex;align-items:center;gap:2px;font-size:17px;color:#666666">{REAKTIONEN}</div>'
+            f'<div style="border-top:1px solid #E0E0E0;padding-top:12px;display:flex;justify-content:space-between;font-size:17px;font-weight:600;color:#666666">'
+            + "".join(f'<span style="display:flex;align-items:center;gap:7px">{ico}{t}</span>' for ico, t in LI_AKTIONEN) + '</div></div>')
+
+
+def _kreis(farbe, zeichen):
+    return (f'<span style="width:22px;height:22px;border-radius:50%;background:{farbe};border:2px solid #FFFFFF;margin-left:-5px;display:inline-flex;'
+            f'align-items:center;justify-content:center;font-size:12px;line-height:1">{zeichen}</span>')
+
+
+# Reaktionen ohne Zahlen (nichts erfinden), Aktionsleiste wie im LinkedIn-Feed
+REAKTIONEN = '<span style="margin-left:5px;display:inline-flex">' + _kreis("#378FE9", "👍") + _kreis("#DF704D", "❤️") + _kreis("#6DAE4F", "👏") + "</span>"
+_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#666666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{}</svg>'
+LI_AKTIONEN = [(_SVG.format('<path d="M7 11v9H4v-9h3zm0 0l4-8c1.5 0 2.5 1 2.5 2.5V9h5a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.3 20H7"/>'), "Gefällt mir"),
+               (_SVG.format('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'), "Kommentieren"),
+               (_SVG.format('<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>'), "Reposten"),
+               (_SVG.format('<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>'), "Senden")]
 
 
 KI_BEISPIELE = ["""Erfolg ist kein Zufall. 💪
@@ -1697,8 +1725,47 @@ stufen("Bei diesen schon", "A", "Stimmt. Bei diesen Beiträgen schon. Drei typis
        + f'<div style="{unsichtbar(k >= 2)}flex:0 0 auto;display:flex;gap:28px;margin-top:50px;height:560px">'
        + "".join(beitrag(t, autor=False) for t in KI_BEISPIELE) + "</div>")
 
-neu("Kennt dich nicht", "A", "Das Problem ist nicht die KI. Sie kennt dich nur nicht.",
-    zitat(f"Das Problem ist nicht die KI. {m('Sie kennt dich nur nicht.')}", 96), STIL_MITTE)
+neu("Kennt dich nicht", "A", "Die KI kann schreiben. Sie kennt dich nur noch nicht.",
+    zitat(f"Die KI kann schreiben. {m('Sie kennt dich nur noch nicht.')}", 96), STIL_MITTE)
+
+
+# ---- Deine Stimme (aus dem Akquise-Copilot, Kapitel Brand Voice, für Content umgebaut, Alex 30.11.) ----------
+STIMM_REGLER = [("Sachlich", "Locker", 74), ("Lang", "Kurz und knackig", 84), ("Distanziert", "Nahbar", 80), ("Floskeln", "Klartext", 90)]
+
+
+def regler(links, rechts, wert):
+    return (f'<div><div style="display:flex;justify-content:space-between;{MONO}font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:#8C8780">'
+            f'<span>{links}</span><span style="color:{MINT}">{rechts}</span></div>'
+            f'<div style="height:10px;background:#2A2926;border-radius:5px;margin-top:14px;position:relative">'
+            f'<div style="position:absolute;left:0;top:0;height:10px;width:{wert}%;border-radius:5px;background:linear-gradient(90deg,#2E5A45,{MINT})"></div>'
+            f'<div style="position:absolute;left:{wert}%;top:50%;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;background:{MINT};box-shadow:0 0 14px rgba(125,219,166,.8)"></div></div></div>')
+
+
+def stimme_profil():
+    quellen = "".join(f'<span style="border:1px solid #34322F;border-radius:999px;padding:8px 18px;font-size:22px;color:#B4AFA6">{q}</span>'
+                      for q in ("Beiträge", "Sprachnachrichten", "E-Mails", "Angebote"))
+    return (f'<div class="karte karte-mint" style="flex:1.05;background:linear-gradient(160deg,#10241A,#152C20);border:1.5px solid {MINT};border-radius:26px;padding:40px 44px;display:flex;flex-direction:column;gap:30px">'
+            f'<div><div style="font-size:40px;font-weight:700">Dein Stimm-Profil</div><div style="{MONO}font-size:20px;color:{MINT};margin-top:6px">gelernt aus deinen Texten</div></div>'
+            + "".join(regler(*x) for x in STIMM_REGLER)
+            + f'<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:auto">{quellen}</div></div>')
+
+
+def satz_karte(label, text, art, sichtbar):
+    farbe = MINT if art == "mint" else CORAL
+    rahmen = (f"background:linear-gradient(160deg,#10241A,#152C20);border:1.5px solid {MINT}" if art == "mint"
+              else f"background:linear-gradient(160deg,#241512,#2B1915);border:1.5px solid {CORAL}")
+    return (f'<div class="karte karte-{art}" style="{unsichtbar(sichtbar)}flex:1;{rahmen};border-radius:26px;padding:34px 38px;display:flex;flex-direction:column;gap:16px">'
+            f'<div style="{MONO}font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:{farbe}">{label}</div>'
+            f'<div style="font-size:34px;line-height:1.4;font-weight:500">{text}</div></div>')
+
+
+stufen("Deine Stimme", "A", "Darum geht es in diesem Kapitel: Deine KI schreibt in deiner Stimme. Dafür lernt sie aus dem, was du schon geschrieben und gesagt hast. Beiträge, Sprachnachrichten, E-Mails, Angebote. Daraus entsteht dein Stimm-Profil: locker oder sachlich, lang oder kurz, nahbar oder distanziert, Floskeln oder Klartext. Dann der Vergleich. Eine KI ohne Profil schreibt den Einheitsbrei. Mit deinem Profil klingt der erste Satz nach dir.", 3,
+       lambda k: eyebrow("Meine Stimme") + h2(f"Deine KI schreibt in {m('deiner Stimme.')}", 84)
+       + reihe(stimme_profil(),
+               '<div style="flex:1;display:flex;flex-direction:column;gap:28px">'
+               + satz_karte("KI ohne Profil", "„In der heutigen schnelllebigen Welt ist Sichtbarkeit wichtiger denn je. 🚀“", "coral", k >= 2)
+               + satz_karte("KI mit deinem Profil", "„Du nutzt KI für deinen Outreach. Das ist genau dein Problem.“", "mint", k >= 3) + "</div>",
+               gap=40, top=44, hoehe=600))
 
 stufen("Gleiche KI", "A", "Gleiche KI, gleiches Thema: zwei völlig verschiedene Beiträge. Links eine KI, die mich nicht kennt. Rechts mein Beitrag vom Juni, mit dem System geschrieben. Keine Live-Demo.", 2,
        lambda k: eyebrow("Gleiche KI, gleiches Thema") + h2(f"Zwei {m('völlig verschiedene')} Beiträge.", 84)
@@ -1710,9 +1777,9 @@ neu("Quiz · Von Hand", "A", "Quiz im Chat: Welcher davon ist von Hand geschrieb
     + reihe(*[mit_label(f"Beitrag {i}", MINT, beitrag(t, size=19)) for i, t in ((1, ALEX_SELBSTBILD), (2, ALEX_MEDITATION), (3, ALEX_OUTREACH))], hoehe=540, top=40)
     + f'<div style="margin-top:26px;font-size:32px;color:#B4AFA6">Tippe die Zahl {hell("1–3")} für deine Antwort in den Chat.</div>')
 
-stufen("Nicht im Prompt", "A", "Der Unterschied liegt nicht im Prompt. Der Unterschied liegt in dem, was die KI über dich weiß.", 2,
-       lambda k: eyebrow("Der Unterschied") + h2(f"Der Unterschied liegt {c('nicht im Prompt.')}", 96, 30)
-       + f'<div style="{unsichtbar(k >= 2)}">' + h2(f"Er liegt in dem, was die KI {m('über dich weiß.')}", 84, 40) + "</div>", STIL_MITTE)
+stufen("Nicht im Prompt", "A", "Was macht den Unterschied? Pause. Das, was die KI über dich weiß.", 2,
+       lambda k: eyebrow("Der Unterschied") + h2(f"Was macht {c('den Unterschied?')}", 96, 30)
+       + f'<div style="{unsichtbar(k >= 2)}">' + h2(f"Das, was die KI {m('über dich weiß.')}", 96, 40) + "</div>", STIL_MITTE)
 
 neu("Wer gewinnt", "A", "Wenn alle KI nutzen, gewinnt der, dessen KI ihn am besten kennt.",
     zitat(f"Wenn alle KI nutzen, gewinnt der, {m('dessen KI ihn am besten kennt.')}", 92), STIL_MITTE)
@@ -1770,8 +1837,7 @@ def denkfehler_ki(k):
     """Stufen: 1 Überschrift, 2 linke Box, 3–5 rechte Box Punkt für Punkt, 6 Schlusssatz."""
     return vergleich_boxen(k, eyebrow("Bei KI-Content") + h2(f"Der größte {c('Denkfehler')} beim Schreiben mit KI.", 72),
                            "WAS DIE MEISTEN DENKEN", ki_denken, "WIE ES WIRKLICH IST", ki_wirklich,
-                           '<div style="font-size:34px;font-weight:600">Du musst kein Technik-Profi sein.</div>'
-                           f'<div style="font-size:34px;color:{MINT};margin-top:8px">Du musst nur wissen, was du sagen willst.</div>')
+                           f'<div style="font-size:34px;font-weight:600">Du musst nur wissen, {m("was du sagen willst.")}</div>')
 
 
 stufen("Denkfehler · KI-Content", "M", "Was die meisten denken: Ich muss technisch fit sein, ich brauche den perfekten Prompt, ich muss erst alles über KI lernen. Wie es wirklich ist: Du weißt, was du sagen willst. Du chattest mit der KI. Du prüfst und postest. Bewusst nicht erklären, was die KI im Hintergrund alles braucht.", 6, denkfehler_ki)
@@ -1827,7 +1893,7 @@ ABLAUF = [
     ("Content bringt Kunden", "alle"), ("Wer schreibt das?", "alle"), ("Nie LinkedIn", "alle"), ("Halbtagsjob", "alle"),
     # 6. Teil 2 · Klingt das nach mir?
     ("Kapitel 2", "alle"), ("Klingt nach KI", "alle"), ("Bei diesen schon", "alle"), ("Kennt dich nicht", "alle"),
-    ("Gleiche KI", "alle"), ("Quiz · Von Hand", "alle"), ("Nicht im Prompt", "alle"), ("Wer gewinnt", "alle"),
+    ("Deine Stimme", "alle"), ("Gleiche KI", "alle"), ("Quiz · Von Hand", "alle"), ("Nicht im Prompt", "alle"), ("Wer gewinnt", "alle"),
     ("Kundenbeispiel · Reaktion", "alle"),
     # 7. Teil 3 · Ganz einfach
     ("Kapitel 3", "alle"), ("Nur der richtige Prompt", "alle"), ("Freelancer oder Mitarbeiter", "alle"), ("Technik und Pflege", "alle"),
