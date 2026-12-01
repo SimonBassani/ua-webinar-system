@@ -830,13 +830,23 @@ neu("Wer wir sind", "A/M", "Bevor wir zeigen, wie wir mit Leuten arbeiten: kurz,
             gruender("Alex", "LEISTUNGSSPORT & PERFORMANCE", ["Sportökonom, Trainingstherapeut", "Über 100 Gespräche mit Leistungssportlern"], foto("alex", 230)), gap=36, top=44)
     + '<div style="margin-top:32px">' + pille(f'<span style="display:inline-flex;align-items:center;gap:16px">{kunden_bild(44)}250+ Kunden aus verschiedenen Branchen erfolgreich begleitet</span>') + "</div>")
 
-neu("First Mover · Chance", "A", "Du hast jetzt die Möglichkeit, einer von 10 First Movern zu werden.",
-    f'<div style="flex-shrink:0;width:820px;display:flex;justify-content:center">'
+def first_mover_chance(label, satz, vorne, bild_breite=820, groesse=84):
+    """Masterclass-Box links, Satz rechts. vorne = Teil des Satzes vor der farbigen Stelle."""
+    neu(label, "A", satz,
+    f'<div style="flex-shrink:0;width:{bild_breite}px;display:flex;justify-content:center">'
     f'<img src="{bild(BILDER / "ki-content-masterclass-frei.png", 1600)}" alt="KI Content Masterclass" '
     'style="height:860px;width:auto;filter:drop-shadow(0 40px 60px rgba(0,0,0,.7))"></div>'
     + f'<div style="flex:1">{eyebrow("Deine Chance")}'
-    + h2(f"Du hast jetzt die Möglichkeit, {m('einer von 10 First Movern')} zu werden.", 84, 24) + "</div>",
+    + h2(f"{vorne} {m('einer von 10 First Movern')} zu werden.", groesse, 24) + "</div>",
     "padding:80px 96px;background:radial-gradient(1100px 760px at 25% 50%, #152C20, #0D0D0D);display:flex;align-items:center;gap:60px")
+
+
+first_mover_chance("First Mover · Chance", "Du hast jetzt die Möglichkeit, einer von 10 First Movern zu werden.", "Du hast jetzt die Möglichkeit,")
+# Michael 01.12.: Ankündigung vorne im Webinar, gleiche Folie mit „heute am Ende“
+first_mover_chance("First Mover · Ankündigung", "Du hast heute am Ende die Möglichkeit, einer von 10 First Movern zu werden.",
+                   # Umbruch fest (Michael 01.12.): „Ende die Möglichkeit,“ in einer Zeile, dafür Bild etwas schmaler
+                   '<span style="white-space:nowrap">Du hast heute am</span><br><span style="white-space:nowrap">Ende die Möglichkeit,</span>',
+                   bild_breite=660, groesse=80)
 
 neu("Zertifiziert", "A/M", "Und damit du dich darauf verlassen kannst: Wir sind unabhängig vom TÜV Rheinland zertifiziert.",
     f'<div style="text-align:center">{eyebrow("Die Unternehmensathleten")}</div>'
@@ -917,9 +927,24 @@ def stimme_gross(key):
             f'<div style="padding-top:20px;border-top:1px solid #34322F;font-size:22px;color:#8C8780">{r(key, "nachsatz")}</div></div>')
 
 
-neu("Stimmen · Umsetzungsbegleitung", "A", f"Zwei Stimmen aus unserer Umsetzungsbegleitung. {r('barbara', 'name')}: {r('barbara', 'zitat')} {r('christine', 'name')}: {r('christine', 'zitat')} Und die Erkenntnis von beiden: Der Fahrplan ist bei uns allen der gleiche.",
-    h2(f"Teilnehmer{m('stimmen')}", 76)
-    + reihe(stimme_gross("barbara"), stimme_gross("christine"), gap=36, top=44))
+# Pfad vom gebauten Deck zum Video-Ordner (die private Fassung liegt woanders als die öffentliche)
+VIDEO_PFAD = Path(os.path.relpath(Path(__file__).resolve().parent / "video", ZIEL.parent)).as_posix()
+# Michael 01.12.: Video statt zwei Referenzen mit Fotos. Das Video liegt nur lokal neben dem Deck (video/…, nicht im Repo).
+neu("Stimmen · Umsetzungsbegleitung", "A", "Stimmen aus unserer Umsetzungsbegleitung. Video abspielen, es startet beim Hinblättern. Klick aufs Video = Pause.",
+    f'<div style="flex:1;display:flex;flex-direction:column;justify-content:center">{eyebrow("Aus unserer Umsetzungsbegleitung")}'
+    + h2(f"Teilnehmer{m('stimmen')}", 96) + "</div>"
+    + f'<div style="position:relative;flex:0 0 auto;height:904px;aspect-ratio:9/16;border-radius:28px;overflow:hidden;border:1.5px solid {MINT};'
+      f'box-shadow:0 0 90px -30px rgba(125,219,166,.6);background:#000">'
+    f'<video class="folien-video" src="{VIDEO_PFAD}/reel-1-mix.mp4" poster="{VIDEO_PFAD}/reel-1-mix.jpg" preload="auto" playsinline '
+    'style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>'
+    f'<div class="video-play" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none">'
+    f'<div style="width:130px;height:130px;border-radius:50%;background:{MINT};display:flex;align-items:center;justify-content:center">'
+    f'<div style="width:0;height:0;border-left:46px solid #10241A;border-top:28px solid transparent;border-bottom:28px solid transparent;margin-left:10px"></div></div></div>'
+    '<script>(function(){var s=document.currentScript,f=s.closest(".slide"),v=f.querySelector("video"),p=f.querySelector(".video-play");'
+    'function zeig(){p.style.display=v.paused?"flex":"none";}v.addEventListener("play",zeig);v.addEventListener("pause",zeig);'
+    'v.addEventListener("click",function(e){e.stopPropagation();v.paused?v.play():v.pause();});'
+    'new MutationObserver(function(){if(f.classList.contains("active")){v.currentTime=0;v.play().catch(function(){});}else{v.pause();}}).observe(f,{attributes:true,attributeFilter:["class"]});})();</script></div>',
+    "padding:88px 96px;background:#0D0D0D;display:flex;flex-direction:row;align-items:center;gap:80px")
 
 neu("Proof · Gruppen-Chat", "A", f"Aus unseren Umsetzungsbegleitungen: {r('chat', 'ergebnis')}. {r('chat', 'zusatz')} Die Zahlen aus dem Trichter sind kein Wunschdenken.",
     # Aufbau wie „Kalender offen“: Text links, Bild rechts, beides zusammen mittig auf der Folie
@@ -970,7 +995,30 @@ stufen("Marktanker", "A", "Frage in den Chat: Was kostet es dich aktuell, jede W
                  f'<span style="color:{CORAL};font-weight:700">•</span><span>{q}</span></div>' for j, q in enumerate(markt_fragen))
        + f'<div style="{unsichtbar(k >= 5)}margin-top:14px;font-size:40px;font-weight:700">Einfach, weil du kein System hast.</div></div>', STIL_MITTE)
 
-stufen("Dein Invest", "A", "Invest, nie Preis. Erst: Künftig kostet dieses Programm 6.780 Euro. Dann: Jetzt, zum Start, für dich 2.750 Euro als Einmalzahlung oder drei Teilbeträge à 995 Euro.", 2,
+# Ja-Kette nach dem Marktanker (Michael 01.12.): jede Frage einzeln, jede soll ein inneres „Ja“ auslösen
+ja_kette = ["in nur einer Stunde pro Woche deinen gesamten Content zu produzieren?",
+            "die freie Zeit für Gespräche mit echten Menschen zu nutzen?",
+            "für deine Expertise? Für deine Kunden?",
+            "für Umsatz?"]
+stufen("Ja-Kette", "A", "Wäre es da nicht deutlich effizienter, in nur einer Stunde pro Woche deinen gesamten Content zu produzieren? Die freie Zeit für Gespräche mit echten Menschen zu nutzen? Für deine Expertise? Für deine Kunden? Für Umsatz? Jede Frage einzeln, kurz Pause lassen.", 5,
+       lambda k: eyebrow("Stell dir vor")
+       + h2(f"Wäre es da nicht {m('deutlich effizienter,')}", 80, 30)
+       + '<div style="margin-top:56px;display:flex;flex-direction:column;gap:34px;max-width:1500px">'
+       + "".join(f'<div style="{unsichtbar(k > j + 1)}display:flex;gap:20px;align-items:flex-start;font-size:48px;line-height:1.3">'
+                 f'<span style="color:{MINT};font-weight:700">•</span><span>{q}</span></div>' for j, q in enumerate(ja_kette))
+       + "</div>", STIL_MITTE)
+
+STEMPEL = ("<style>@keyframes stempelRein{0%{opacity:0;transform:translate(-50%,-50%) rotate(14deg) scale(2.2)}"
+           "70%{opacity:1;transform:translate(-50%,-50%) rotate(14deg) scale(.94)}100%{opacity:1;transform:translate(-50%,-50%) rotate(14deg) scale(1)}}</style>"
+           # Mitte im oberen rechten Drittel-Kreuzpunkt (x = 2/3, y = 1/3 der Folie), Michael 01.12.
+           f'<div style="position:absolute;left:1340px;top:330px;transform:translate(-50%,-50%) rotate(14deg);z-index:5;'
+           f'animation:stempelRein .45s cubic-bezier(.3,1.4,.5,1) .15s both;padding:10px;border:5px solid {MINT};border-radius:22px;opacity:.95;'
+           f'box-shadow:0 0 50px -10px rgba(125,219,166,.5)">'
+           f'<div style="border:2px solid {MINT};border-radius:14px;padding:22px 38px;text-align:center;color:{MINT};text-transform:uppercase;'
+           f'font-weight:800;letter-spacing:.04em;line-height:1.05">'
+           f'<div style="font-size:52px">1 Neukunde</div><div style="font-size:30px;margin:6px 0">=</div><div style="font-size:66px">100 % ROI</div></div></div>')
+
+stufen("Dein Invest", "A", "Invest, nie Preis. Erst: Künftig kostet dieses Programm 6.780 Euro. Dann: Jetzt, zum Start, für dich 2.750 Euro als Einmalzahlung oder drei Teilbeträge à 995 Euro. Zum Schluss der Stempel: 1 Neukunde, und das System hat sich zu 100 Prozent bezahlt.", 3,
        # Beide Stufen haben dasselbe Gerüst, damit die 6.780 beim Weiterschalten nicht springt
        lambda k: (eyebrow("Dein Invest künftig" if k == 1 else "Webinar-Special am 03.12.2026:")
                   # #B4AFA6 wird in der UA-Fassung zu UA-Grün
@@ -981,7 +1029,8 @@ stufen("Dein Invest", "A", "Invest, nie Preis. Erst: Künftig kostet dieses Prog
                   + '<div style="font-size:44px;color:#B4AFA6">einmalig</div></div>'
                   + '<div style="margin-top:18px;font-size:42px;color:#F4F2EC">oder 995 € monatlich über 3 Monate</div></div>'
                   + (f'<div style="position:absolute;left:250px;bottom:110px;display:flex;align-items:center;gap:22px">{kunden_bild(80)}'
-                     '<span style="font-size:26px;line-height:1.35;color:#B4AFA6">250+ Coaches, Berater und B2B-Dienstleister<br>erfolgreich begleitet</span></div>')), GRUEN.replace("padding:88px 96px", "padding:88px 250px") + ";position:relative")
+                     '<span style="font-size:26px;line-height:1.35;color:#B4AFA6">250+ Coaches, Berater und B2B-Dienstleister<br>erfolgreich begleitet</span></div>')
+                  + (STEMPEL if k >= 3 else "")), GRUEN.replace("padding:88px 96px", "padding:88px 250px") + ";position:relative")
 
 neu("Garantie", "A", "Wir lassen niemanden am Anfang stehen. Kein ROI nach 90 Tagen, dann drei weitere Monate kostenlos. In der Runde, mit priorisierten Hot Seats, mit anderen, die dasselbe durchmachen.",
     eyebrow("Unser Versprechen") + h2(f"Wir lassen niemanden {m('am Anfang stehen.')}", 92)
@@ -1010,6 +1059,44 @@ schritte = [("01", "Termin wählen", "Du suchst dir einen passenden Termin aus."
             ("03", "Engpass-Analyse", "Alex und Michael machen den Call persönlich und schauen sich an, wo du stehst, wo du konkret hin willst, und wenn es passt, laden sie dich ein.")]
 
 
+TERMINE = [("Donnerstag, 3. Dezember", ["14:00", "15:30", "17:00"]), ("Freitag, 4. Dezember", ["09:30", "11:00", "14:00"])]
+
+
+def terminauswahl(sichtbar):
+    """Buchungsansicht im Stil des alten Bildes (Oktober), jetzt Dezember 2026. Der 1.12.2026 ist ein Dienstag."""
+    tage = "".join(f'<div style="color:#8C93A0;font-size:17px">{t}</div>' for t in ("Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"))
+    zellen = '<div></div>'
+    for d in range(1, 32):
+        if d == 3:
+            stil = f"background:{MINT};color:#0D0D0D;font-weight:700"
+        elif d == 4:
+            stil = f"border:2px solid {MINT};color:{MINT};font-weight:600"
+        else:
+            stil = "color:#F4F2EC"
+        zellen += (f'<div style="display:flex;justify-content:center"><span style="width:44px;height:44px;border-radius:50%;display:flex;'
+                   f'align-items:center;justify-content:center;font-size:18px;box-sizing:border-box;{stil}">{d}</span></div>')
+    slots = "".join(f'<div style="margin-top:20px;font-size:20px;font-weight:600">{tag}</div><div style="display:flex;gap:12px;margin-top:12px">'
+                    + "".join(f'<span style="width:84px;height:42px;border:2px solid {MINT};border-radius:9px;color:{MINT};font-size:18px;'
+                              f'display:flex;align-items:center;justify-content:center;font-weight:600">{z}</span>' for z in zeiten) + "</div>"
+                    for tag, zeiten in TERMINE)
+    links = (f'<div style="width:200px;flex-shrink:0;border-right:1px solid #262A31;padding:30px 26px;display:flex;flex-direction:column;gap:20px">'
+             f'<div style="width:62px;height:62px;border-radius:50%;background:#4A5260;display:flex;align-items:flex-end;justify-content:center;overflow:hidden">'
+             f'<svg width="50" height="50" viewBox="0 0 24 24"><circle cx="12" cy="9" r="4.5" fill="#9AA3B2"/><path d="M3.5 23c.8-5 4.3-7.5 8.5-7.5s7.7 2.5 8.5 7.5" fill="#9AA3B2"/></svg></div>'
+             f'<div style="font-size:24px;font-weight:700">Strategie-Call</div>'
+             f'<div style="display:flex;align-items:center;gap:10px;font-size:17px;color:#C9CED6">'
+             f'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9AA3B2" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>45 Min.</div>'
+             f'<div style="display:flex;align-items:center;gap:10px;font-size:17px;color:#C9CED6">'
+             f'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9AA3B2" stroke-width="2"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg>Zoom</div></div>')
+    rechts = (f'<div style="flex:1;padding:28px 26px">'
+              f'<div style="display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:600">'
+              f'<span style="color:#C9CED6">‹</span>Dezember 2026<span style="color:#C9CED6">›</span></div>'
+              f'<div style="margin-top:18px;display:grid;grid-template-columns:repeat(7,1fr);row-gap:8px;text-align:center">{tage}{zellen}</div>'
+              f'{slots}</div>')
+    return (f'<div style="{unsichtbar(sichtbar)}flex:0 0 auto;align-self:center;width:660px;height:660px;box-sizing:border-box;display:flex;'
+            f'background:#12161B;border-radius:28px;border:1.5px solid #34322F;box-shadow:0 34px 80px -18px rgba(0,0,0,.7);overflow:hidden;'
+            f'font-family:\'Space Grotesk\',sans-serif;color:#F4F2EC">{links}{rechts}</div>')
+
+
 stufen("So läuft dein Call ab", "A/M", "Auch wenn es selbsterklärend wirkt: einmal klar benennen, wie der Strategie-Call abläuft. Schritt für Schritt.", 4,
        lambda k: eyebrow("Der nächste Schritt") + h2(f"So geht es weiter {m('für dich.')}", 84) + qr_oben()
     + f'<div style="margin-top:44px;flex:1;display:flex;gap:56px">'
@@ -1018,17 +1105,16 @@ stufen("So läuft dein Call ab", "A/M", "Auch wenn es selbsterklärend wirkt: ei
               f'<div style="font-family:Newsreader,serif;font-style:italic;font-size:72px;color:{MINT if nr == "03" else "#2C4A3A"}">{nr}</div>'
               f'<div><div style="font-size:36px;font-weight:700">{t}</div><div style="font-size:24px;color:#B4AFA6;margin-top:6px;line-height:1.4">{x}</div></div></div>'
               for i, (nr, t, x) in enumerate(schritte))
-    # Terminauswahl: KI-generiert über Higgsfield (GPT Image 2.5), Di 27.10. und Mi 28.10. (Bild noch vom 27.10., neu erzeugen)
-    + "</div>" + f'<img src="{bild(Path(__file__).resolve().parent / "bilder" / "terminauswahl.png", 1100)}" alt="Terminauswahl" '
-      f'style="{unsichtbar(k >= 2)}flex:0 0 auto;align-self:center;height:640px;width:auto;border-radius:28px;border:1.5px solid #34322F;box-shadow:0 34px 80px -18px rgba(0,0,0,.7)">' + "</div>")
+    # Terminauswahl als HTML nachgebaut (Michael 01.12.): Webinar 03.12., Termine Do 03.12. nachmittags und Fr 04.12.
+    + "</div>" + terminauswahl(k >= 2) + "</div>")
 
-neu("Kalender offen", "A", "QR-Code zum ersten Mal, vor den Boni. Ab sofort ist unser Kalender offen. Nur 5 Plätze. Kein Verkaufsgespräch, kein Risiko. Du kennst den Deal. Jetzt geht es nur darum, ob es für dich passt.",
+neu("Kalender offen", "A", "QR-Code zum ersten Mal, vor den Boni. Ab sofort ist unser Kalender offen. Nur noch 5 von 10 Plätzen verfügbar. Kein Verkaufsgespräch, kein Risiko. Du kennst den Deal. Jetzt geht es nur darum, ob es für dich passt.",
     '<div style="flex:0 1 760px">'
     f'<div style="display:inline-flex;align-items:center;gap:16px;background:rgba(125,219,166,.1);border:1px solid rgba(125,219,166,.35);border-radius:999px;padding:8px 26px 8px 8px;margin-bottom:28px">'
     f'{kunden_bild(48)}<span style="font-size:20px;font-weight:600;color:#A9E8C5">250+ Kunden erfolgreich begleitet</span></div>'
     f'<h2 style="margin:0;font-weight:700;letter-spacing:-0.03em;line-height:0.98;font-size:92px">Unser Kalender<br>ist ab {m("jetzt offen.")}</h2>'
     f'<div style="margin-top:40px;display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;background:{CORAL};color:#FFFFFF;font-weight:700;font-size:18px">'
-    '<span style="width:8px;height:8px;border-radius:50%;background:#FFFFFF;animation:mintPulse 1.4s infinite"></span>Nur 5 Plätze</div>'
+    '<span style="width:8px;height:8px;border-radius:50%;background:#FFFFFF;animation:mintPulse 1.4s infinite"></span>Nur noch 5 von 10 verfügbar!</div>'
     f'<div style="margin-top:38px;{MONO}font-size:22px;line-height:1.5;color:#B4AFA6">Kein Verkaufsgespräch. Kein Risiko. Du kennst den Deal. Jetzt geht’s nur darum, {m("ob es für dich passt.")}</div></div>'
     '<div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:22px">'
     # QR-Code führt auf https://calendly.com/unternehmensathleten/system (mit zxing geprüft)
@@ -1301,11 +1387,12 @@ stufen("Nachrichten · 100", "A", "So lief Outreach bisher: 100 Massennachrichte
        + rechenweg(k, weg_100_40 if k >= 6 else weg_100))
 
 
-stufen("Reichweite", "A", "Reichweite gewinnt keine Kunden. Screenshots von Beiträgen mit viel Reichweite zeigen, aus denen kein einziger Kunde entstanden ist.", 2,
-       lambda k: eyebrow("Viel Reichweite …", CORAL) + h2(f"{hell('Reichweite')} {c('gewinnt keine Kunden.')}", 84)
+# Michael 01.12.: positiv geframt, Mint statt Terracotta
+stufen("Reichweite", "A", "Wir haben dieses System in den letzten Wochen mehrfach getestet. Das sind unsere Ergebnisse: Screenshots aus unserer LinkedIn-Statistik.", 2,
+       lambda k: eyebrow("Unsere Ergebnisse") + h2(f"Wir haben dieses System in den letzten Wochen {m('mehrfach getestet.')}", 72)
     # Screenshots aus der LinkedIn-Statistik: viel Reichweite, Breite der Karten nach Seitenverhältnis der Bilder
-    + f'<div style="{unsichtbar(k >= 2)}margin-top:50px;display:flex;gap:28px;justify-content:flex-start;height:560px">'
-    + "".join(f'<div class="karte karte-coral" style="flex:0 0 auto;height:100%;background:linear-gradient(160deg,#241512,#2B1915);border:1.5px solid {CORAL};border-radius:24px;padding:14px;box-sizing:border-box">'
+    + f'<div style="{unsichtbar(k >= 2)}margin-top:44px;display:flex;gap:28px;justify-content:flex-start;height:500px">'
+    + "".join(f'<div class="karte karte-mint" style="flex:0 0 auto;height:100%;background:linear-gradient(160deg,#10241A,#152C20);border:1.5px solid {MINT};border-radius:24px;padding:14px;box-sizing:border-box">'
               f'<img src="{bild(BILDER / datei, 1100)}" alt="" style="height:100%;width:auto;border-radius:14px;display:block"></div>'
               for datei in ("reichweite-1.png", "reichweite-2.png")) + "</div>", STIL_MITTE)
 
@@ -1348,18 +1435,22 @@ stufen("iPhone-Effekt · UAPS", "M", "Der iPhone-Effekt mit dem UAPS nachgebaut.
                  for j, p in enumerate(iphone_uaps)) + "</div>")
 
 # ---- Pitch -----------------------------------------------------------------------------------------------
-stufen("Garantie 2027", "A", "Unsere Zufriedenheitsgarantie. Über Weihnachten kommt etwas dazwischen, Familie, eine Erkältung? Irgendwas läuft nicht rund, der Content, der rauskommt, macht dich nicht happy? Jeder, der jetzt First Mover wird, profitiert nicht nur davon, dass wir Done-With-You das gesamte System aufbauen, sondern kann 2027, egal wann, beim Start der nächsten Runde noch einmal komplett dabei sein. Und: Die Masterclass bekommst du, sobald sie fertig ist, kostenfrei on top.", 4,
+stufen("Garantie 2027", "A", "Unsere Zufriedenheitsgarantie. Über Weihnachten kommt etwas dazwischen, Familie, eine Erkältung? Irgendwas läuft nicht rund, der Content, der rauskommt, macht dich nicht happy? Jeder, der jetzt First Mover wird, profitiert nicht nur davon, dass wir Done-With-You das gesamte System aufbauen, sondern kann 2027, egal wann, beim Start der nächsten Runde noch einmal komplett dabei sein. Das heißt: Du startest noch einmal bei Woche 1. Und du hast wieder die vollen 8 Wochen Support.", 6,
        # Siegel „100 % zufrieden“ über Higgsfield erzeugt; schwarzer Grund verschwindet per mix-blend-mode. Siegel rechts neben den Karten.
        lambda k: eyebrow("Unser Versprechen") + h2(f"Unsere {tuerkis('Zufriedenheitsgarantie.')}", 92)
        + '<div style="margin-top:36px;display:flex;align-items:center;gap:40px"><div style="flex:1;display:flex;flex-direction:column">'
+       # Michael 01.12.: die zwei Problem-Karten einzeln einblenden; statt Masterclass-Pille zwei Punkte in der Mint-Karte
        + reihe(karte(f'<span style="color:{CORAL}">Über Weihnachten kommt etwas dazwischen?</span>', "Familie? Eine Erkältung?", "coral", size=38, sichtbar=k >= 2),
-               karte(f'<span style="color:{CORAL}">Irgendwas läuft nicht rund?</span>', "Der Content, der rauskommt, macht dich nicht happy.", "coral", size=38, sichtbar=k >= 2),
-               gap=30, top=0, hoehe=370)
-       + reihe(karte(f'<span style="color:{MINT}">Du bist 2027 beim Start der nächsten Runde noch einmal komplett dabei. Egal wann.</span>', art="mint", size=40, sichtbar=k >= 3),
-               gap=30, top=24, hoehe=180)
-       + f'<div style="margin-top:28px;{unsichtbar(k >= 4)}">' + pille(f"Und: Die fertige Masterclass bekommst du {w('kostenfrei on top.')}") + "</div></div>"
+               karte(f'<span style="color:{CORAL}">Irgendwas läuft nicht rund?</span>', "Der Content, der rauskommt, macht dich nicht happy.", "coral", size=38, sichtbar=k >= 3),
+               gap=30, top=0, hoehe=330)
+       + reihe(karte(f'<span style="color:{MINT}">Du bist 2027 beim Start der nächsten Runde noch einmal komplett dabei. Egal wann.</span>',
+                     "".join(f'<div style="{unsichtbar(k >= 5 + j)}display:flex;align-items:center;gap:18px;margin-top:{6 if j else 0}px;color:#F4F2EC">'
+                             f'<span style="width:12px;height:12px;border-radius:50%;background:{MINT};box-shadow:0 0 12px {MINT};flex-shrink:0"></span>{p_}</div>'
+                             for j, p_ in enumerate(["Nochmal bei Woche 1 starten", "Volle 8 Wochen Support"])),
+                     art="mint", size=40, text_size=32, sichtbar=k >= 4),
+               gap=30, top=24, hoehe=310) + "</div>"
        + f'<img src="{bild(BILDER / "siegel-zufrieden.png", 900)}" alt="100 % zufrieden" '
-         f'style="{unsichtbar(k >= 3)}flex-shrink:0;width:460px;height:460px;mix-blend-mode:lighten;margin:-30px -30px -30px 0"></div>')
+         f'style="{unsichtbar(k >= 4)}flex-shrink:0;width:460px;height:460px;mix-blend-mode:lighten;margin:-30px -30px -30px 0"></div>')
 
 neu("Return 2027", "A", "Erinnerst du dich? Aus 40 Nachrichten an die Richtigen werden 3 bis 4 Termine, je nach Abschlussquote 1 bis 2 neue Kunden.",
     # Gleiche Zeilen wie im Rechenbeispiel (100 → 40, 70 und 28 durchgestrichen)
@@ -1548,18 +1639,21 @@ stufen("Likes, keine Kunden", "M", "Mein Content bringt Likes, aber keine Kunden
 aufgaben = [("Reichweite", "Menschen, die dich noch nicht kennen, werden auf dich aufmerksam."),
             ("Vertrauen", "Menschen, die dich kennen, trauen dir die Lösung zu."),
             ("Anfragen", "Menschen, die dir vertrauen, melden sich.")]
-def trichter(k):
-    """Drei Aufgaben als Trichter: oben breit (Reichweite), unten schmal (Anfragen). Jede Ebene ein Trapez."""
+def trichter(k, vertrauen_rot=False):
+    """Drei Aufgaben als Trichter: oben breit (Reichweite), unten schmal (Anfragen). Jede Ebene ein Trapez.
+    vertrauen_rot: die mittlere Ebene (Vertrauen) in Terracotta, wenn das Problem genannt wird (Michael 01.12.)."""
     ebenen = ""
     stellen = ["Top of Funnel", "Middle of Funnel", "Bottom of Funnel"]
     for j, (t_, txt) in enumerate(aufgaben):
         oben, unten = 84 - j * 19, 65 - j * 19          # Breite oben/unten in % der vollen Trichterbreite
         rand = (oben - unten) / 2 / oben * 100           # Einzug unten in % der Ebenenbreite
+        rot = vertrauen_rot and j == 1
+        rgb, schrift = ("232,145,122", CORAL) if rot else ("125,219,166", MINT)
         ebenen += (f'<div style="{unsichtbar(k > j + 1)}width:{oben}%;height:170px;margin:0 auto;'
                    f'clip-path:polygon(0 0,100% 0,{100 - rand:.2f}% 100%,{rand:.2f}% 100%);'
-                   f'background:linear-gradient(180deg,rgba(125,219,166,{.16 + j * .12:.2f}),rgba(125,219,166,{.08 + j * .12:.2f}));'
+                   f'background:linear-gradient(180deg,rgba({rgb},{.16 + j * .12:.2f}),rgba({rgb},{.08 + j * .12:.2f}));'
                    f'display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px">'
-                   f'<div style="{MONO}font-size:16px;letter-spacing:.14em;color:{MINT};text-transform:uppercase">Aufgabe {j + 1} · {stellen[j]}</div>'
+                   f'<div style="{MONO}font-size:16px;letter-spacing:.14em;color:{schrift};text-transform:uppercase">Aufgabe {j + 1} · {stellen[j]}</div>'
                    f'<div style="font-size:48px;font-weight:700;line-height:1.1">{t_}</div>'
                    f'<div style="font-size:24px;line-height:1.3;color:#B4AFA6;max-width:{560 - j * 60}px">{txt}</div></div>')
     return f'<div style="margin-top:36px;align-self:stretch;width:100%;display:flex;flex-direction:column;gap:12px">{ebenen}</div>'
@@ -1567,7 +1661,7 @@ def trichter(k):
 
 stufen("Drei Aufgaben", "M", "Content hat drei Aufgaben. Aufgabe 1: Reichweite. Menschen, die dich noch nicht kennen, werden auf dich aufmerksam. Aufgabe 2: Vertrauen. Menschen, die dich kennen, trauen dir die Lösung zu. Aufgabe 3: Anfragen. Menschen, die dir vertrauen, melden sich. Oben im Trichter Reichweite, unten Anfragen. Die meisten posten nur Content für Vertrauen. Deshalb bleibt es bei ein paar Likes. Selten Kommentare. Und wenig Reichweite.", 5,
        lambda k: eyebrow("So funktioniert Content auf LinkedIn") + h2(f"Content hat {m('drei Aufgaben.')}", 84)
-       + trichter(k)
+       + trichter(k, vertrauen_rot=k >= 5)
        + f'<div style="margin-top:40px;{unsichtbar(k >= 5)}">'
        + pille(f"Die meisten posten nur Content für Vertrauen.<br>{w('Deshalb bleibt es bei ein paar Likes. Selten Kommentare. Und wenig Reichweite.')}", CORAL) + "</div>")
 
@@ -1734,20 +1828,42 @@ neu("Kennt dich nicht", "A", "Die KI kann schreiben. Sie kennt dich nur noch nic
 STIMM_REGLER = [("Sachlich", "Locker", 74), ("Lang", "Kurz und knackig", 84), ("Distanziert", "Nahbar", 80), ("Floskeln", "Klartext", 90)]
 
 
-def regler(links, rechts, wert):
+# Michael 01.12.: Auf der ersten Stufe schieben sich die Regler langsam hin und her, bleiben auf unterschiedlicher
+# Höhe stehen und justieren nach, in Dauerschleife. Ab der nächsten Stufe (und im PDF) stehen sie still auf ihrem Wert.
+REGLER_WEGE = [[74, 22, 22, 88, 88, 55, 55, 81, 81, 68, 68, 74],
+               [84, 96, 96, 30, 30, 62, 62, 45, 45, 90, 90, 84],
+               [80, 35, 35, 52, 52, 93, 93, 70, 70, 86, 86, 80],
+               [90, 60, 60, 18, 18, 76, 76, 97, 97, 83, 83, 90]]
+REGLER_DAUER = [13, 15, 14, 16]
+
+
+def regler_css():
+    teile = []
+    for j, weg in enumerate(REGLER_WEGE):
+        schritte = len(weg) - 1
+        breite = "".join(f"{i * 100 / schritte:.1f}%{{width:{v}%}}" for i, v in enumerate(weg))
+        links = "".join(f"{i * 100 / schritte:.1f}%{{left:{v}%}}" for i, v in enumerate(weg))
+        teile.append(f"@keyframes reglerBreite{j}{{{breite}}}@keyframes reglerKnopf{j}{{{links}}}")
+    return "<style>" + "".join(teile) + "</style>"
+
+
+def regler(links, rechts, wert, nr=None):
+    """nr gesetzt = Regler bewegt sich als Dauerschleife (startet beim Einblenden der Folie neu)."""
+    bewegung = (lambda art: f"animation:regler{art}{nr} {REGLER_DAUER[nr]}s ease-in-out infinite;") if nr is not None else (lambda art: "")
     return (f'<div><div style="display:flex;justify-content:space-between;{MONO}font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:#8C8780">'
             f'<span>{links}</span><span style="color:{MINT}">{rechts}</span></div>'
             f'<div style="height:10px;background:#2A2926;border-radius:5px;margin-top:14px;position:relative">'
-            f'<div style="position:absolute;left:0;top:0;height:10px;width:{wert}%;border-radius:5px;background:linear-gradient(90deg,#2E5A45,{MINT})"></div>'
-            f'<div style="position:absolute;left:{wert}%;top:50%;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;background:{MINT};box-shadow:0 0 14px rgba(125,219,166,.8)"></div></div></div>')
+            f'<div style="position:absolute;left:0;top:0;height:10px;width:{wert}%;border-radius:5px;background:linear-gradient(90deg,#2E5A45,{MINT});{bewegung("Breite")}"></div>'
+            f'<div style="position:absolute;left:{wert}%;top:50%;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;background:{MINT};box-shadow:0 0 14px rgba(125,219,166,.8);{bewegung("Knopf")}"></div></div></div>')
 
 
-def stimme_profil():
+def stimme_profil(bewegt=False):
     quellen = "".join(f'<span style="border:1px solid #34322F;border-radius:999px;padding:8px 18px;font-size:22px;color:#B4AFA6">{q}</span>'
                       for q in ("Beiträge", "Sprachnachrichten", "E-Mails", "Angebote"))
     return (f'<div class="karte karte-mint" style="flex:1.05;background:linear-gradient(160deg,#10241A,#152C20);border:1.5px solid {MINT};border-radius:26px;padding:40px 44px;display:flex;flex-direction:column;gap:30px">'
             f'<div><div style="font-size:40px;font-weight:700">Dein Stimm-Profil</div><div style="{MONO}font-size:20px;color:{MINT};margin-top:6px">gelernt aus deinen Texten</div></div>'
-            + "".join(regler(*x) for x in STIMM_REGLER)
+            + (regler_css() if bewegt else "")
+            + "".join(regler(*x, nr=j if bewegt else None) for j, x in enumerate(STIMM_REGLER))
             + f'<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:auto">{quellen}</div></div>')
 
 
@@ -1762,7 +1878,7 @@ def satz_karte(label, text, art, sichtbar):
 
 stufen("Deine Stimme", "A", "Darum geht es in diesem Kapitel: Deine KI schreibt in deiner Stimme. Dafür lernt sie aus dem, was du schon geschrieben und gesagt hast. Beiträge, Sprachnachrichten, E-Mails, Angebote. Daraus entsteht dein Stimm-Profil: locker oder sachlich, lang oder kurz, nahbar oder distanziert, Floskeln oder Klartext. Dann der Vergleich. Eine KI ohne Profil schreibt den Einheitsbrei. Mit deinem Profil klingt der erste Satz nach dir.", 3,
        lambda k: eyebrow("Meine Stimme") + h2(f"Deine KI schreibt in {m('deiner Stimme.')}", 84)
-       + reihe(stimme_profil(),
+       + reihe(stimme_profil(bewegt=k == 1),
                '<div style="flex:1;display:flex;flex-direction:column;gap:28px">'
                + satz_karte("KI ohne Profil", "„In der heutigen schnelllebigen Welt ist Sichtbarkeit wichtiger denn je. 🚀“", "coral", k >= 2)
                + satz_karte("KI mit deinem Profil", "„Du nutzt KI für deinen Outreach. Das ist genau dein Problem.“", "mint", k >= 3) + "</div>",
@@ -1810,15 +1926,35 @@ stufen("Zoom gefunden", "A", "Du hast heute in dieses Zoom gefunden. Installiere
 neu("Du chattest", "A", "Mit dem System arbeitest du so: Du chattest. So wie jeden Tag.",
     eyebrow("Mit dem System arbeitest du so") + h2(f"Du {m('chattest.')}", 200, 30), STIL_MITTE)
 
+# Chat-Animation nach „Du chattest“ (Michael 01.12.): sieben Szenen, Bausteine in chat_demo.py
+import chat_demo  # noqa: E402
+for _label, _notiz, _inner in chat_demo.folien():
+    neu(_label, "M", _notiz, _inner)
+
 stufen("Anfänger im Vorteil", "M", "Den Loop vom Anfang schließen: Warum Anfänger im Vorteil sind. Nichts zu verlernen.", 2,
        lambda k: eyebrow("Versprochen ist versprochen") + h2("Warum Anfänger im Vorteil sind:", 96, 30)
        + f'<div style="{unsichtbar(k >= 2)}">' + h2(m("Nichts zu verlernen."), 120, 40) + "</div>", STIL_MITTE)
 
-stufen("Die Rechnung", "M", "Die Rechnung. Vorher: ein bis zwei Stunden jeden Tag, 10 bis 14 Stunden jede Woche. Nachher: unter einer Stunde Input. Den Rest erledigt das System.", 3,
-       lambda k: eyebrow("Die Rechnung") + h2(f"Minuten rein. {m('Beiträge raus.')}", 84)
-       + f'<div style="margin-top:30px;display:flex">{offen("Zahl: [y] Beiträge pro Woche", "0 0 auto", 22)}</div>'
+def kanal_logo(name):
+    """Kanal-Symbol in Weiß, einheitlich als runde Plakette mit Namen (Michael 01.12.)."""
+    zeichen = {
+        "LinkedIn": '<rect x="3" y="3" width="18" height="18" rx="3.5" fill="#F4F2EC"/><path d="M7.2 10v7M7.2 7.2v.1M11 17v-7m0 3.2c0-1.8 1.2-3.2 2.8-3.2s2.6 1.2 2.6 3.2V17" stroke="#0D0D0D" stroke-width="2" stroke-linecap="round" fill="none"/>',
+        "Instagram": '<rect x="3" y="3" width="18" height="18" rx="5.5" stroke="#F4F2EC" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="4.2" stroke="#F4F2EC" stroke-width="2" fill="none"/><circle cx="17.3" cy="6.7" r="1.2" fill="#F4F2EC"/>',
+        "Facebook": '<circle cx="12" cy="12" r="9.5" fill="#F4F2EC"/><path d="M13.3 21.4V14h2.4l.4-2.8h-2.8V9.6c0-.8.3-1.4 1.4-1.4h1.5V5.7c-.3 0-1.2-.1-2.2-.1-2.2 0-3.6 1.3-3.6 3.7v1.9H8v2.8h2.4v7.4" fill="#0D0D0D"/>',
+        "Newsletter": '<rect x="2.5" y="5" width="19" height="14" rx="2.5" stroke="#F4F2EC" stroke-width="2" fill="none"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5" stroke="#F4F2EC" stroke-width="2" fill="none" stroke-linejoin="round"/>',
+    }[name]
+    return (f'<span style="display:inline-flex;align-items:center;gap:12px;padding:10px 20px 10px 14px;border-radius:999px;'
+            f'background:rgba(125,219,166,.1);border:1px solid rgba(125,219,166,.35);font-size:24px;font-weight:500;color:#F4F2EC">'
+            f'<svg width="34" height="34" viewBox="0 0 24 24">{zeichen}</svg>{name}</span>')
+
+
+stufen("Die Rechnung", "M", "Die Rechnung. Vorher: ein bis zwei Stunden jeden Tag, 10 bis 14 Stunden jede Woche. Nachher: 60 Minuten rein, beliebig viele Beiträge raus. Den Rest erledigt das System. Für LinkedIn, Instagram, Facebook, deinen Newsletter und mehr.", 4,
+       lambda k: eyebrow("Die Rechnung") + h2(f"60 Minuten rein. {m('Beliebig viele Beiträge raus.')}", 72)
        + reihe(karte("1 bis 2 Stunden jeden Tag.", "10 bis 14 Stunden jede Woche.", "coral", "Vorher · ohne System", sichtbar=k >= 2, size=52, text_size=34),
-               karte("Unter 1 Stunde Input.", "Den Rest erledigt das System.", "mint", "Nachher · mit dem System", sichtbar=k >= 3, size=52, text_size=34), hoehe=360))
+               karte("Unter 1 Stunde Input.", "Den Rest erledigt das System.", "mint", "Nachher · mit dem System", sichtbar=k >= 3, size=52, text_size=34,
+                     fuss=f'<div style="{unsichtbar(k >= 4)}display:flex;flex-wrap:wrap;gap:12px">'
+                          + "".join(kanal_logo(n) for n in ("LinkedIn", "Instagram", "Facebook", "Newsletter")) + "</div>"),
+               hoehe=440))
 
 neu("Kundenbeispiel · Technik", "M", "Kundenbeispiel: kein Technik-Mensch, und das System läuft.",
     eyebrow("Kundenbeispiel") + h2(f"Kein Technik-Mensch. {m('Und das System läuft.')}", 84)
@@ -1881,6 +2017,7 @@ stufen("Keine Erfahrung · Vorteil", "M", "Den Loop vom Anfang schließen. Du ha
 ABLAUF = [
     # 1. Einstieg (Hook gestrichen, Platzhalter; Michael 22.11.)
     ("Titel", "alle"), ("Video · Unternehmensathlet", "alle"), ("Platzhalter Einstieg", "alle"), ("Was du heute mitnimmst", "alle"),
+    ("First Mover · Ankündigung", "alle"),   # Michael 01.12.: Ankündigung, später kommt „First Mover · Chance“
     ("Social Proof früh", "alle"), ("Deal", "alle"), ("Code merken", "alle"),
     # 2. Zustand abholen (wie 27.10.; Marktlage und „Kein System“ gestrichen)
     ("Zustand · LinkedIn", "alle"), ("Umfrage 1", "alle"),
@@ -1898,7 +2035,7 @@ ABLAUF = [
     ("Kundenbeispiel · Reaktion", "alle"),
     # 7. Teil 3 · Ganz einfach
     ("Kapitel 3", "alle"), ("Nur der richtige Prompt", "alle"), ("Freelancer oder Mitarbeiter", "alle"), ("Technik und Pflege", "alle"),
-    ("Denkfehler · KI-Content", "alle"), ("Zoom gefunden", "alle"), ("Keine Erfahrung · Vorteil", "alle"), ("Du chattest", "alle"), ("Die Rechnung", "alle"),
+    ("Denkfehler · KI-Content", "alle"), ("Zoom gefunden", "alle"), ("Keine Erfahrung · Vorteil", "alle"), ("Du chattest", "alle"), ("Chat-Demo · Eingabe", "alle"), ("Chat-Demo · Wissen", "alle"), ("Chat-Demo · Formate", "alle"), ("Chat-Demo · Hooks", "alle"), ("Chat-Demo · LinkedIn", "alle"), ("Chat-Demo · Abschicken", "alle"), ("Chat-Demo · Lernen", "alle"), ("Die Rechnung", "alle"),
     ("Kundenbeispiel · Technik", "alle"), ("Bedienen ist leicht", "alle"),
     # 8. Vertrauensbrücke (wie 27.10.)
     ("Wer wir sind", "alle"), ("Zertifiziert", "alle"), ("First Mover · Chance", "alle"), ("First Mover", "alle"),
@@ -1906,7 +2043,7 @@ ABLAUF = [
     # 9. Pitch (wie 27.10., Angebot noch nicht neu)
     ("Ein weiteres Jahr", "alle"), ("Zwei Optionen", "alle"), ("Woran es scheitert", "alle"), ("Ergebnis zuerst", "alle"),
     ("Der Weg", "alle"), ("Stimmen · Umsetzungsbegleitung", "alle"), ("Einmal aufbauen", "alle"),
-    ("Drei Cases", "alle"), ("Marktanker", "alle"), ("Dein Invest", "alle"), ("Garantie 2027", "alle"), ("Kalender offen", "alle"),
+    ("Drei Cases", "alle"), ("Marktanker", "alle"), ("Ja-Kette", "alle"), ("Dein Invest", "alle"), ("Garantie 2027", "alle"), ("Kalender offen", "alle"),
     ("Proof · Gruppen-Chat", "alle"), ("Referenz nach Invest", "alle"),
     # 10. Qualifizieren, Kalender, Boni, Code, Schluss (wie 27.10.)
     ("So läuft dein Call ab", "alle"), ("Boni nach Einwand", "alle"), ("Buch dir keinen Call, wenn", "alle"),
@@ -1950,7 +2087,7 @@ AUSSAGE_FOLIEN = {"Hook", "Zustand · Kalender", "Zustand · LinkedIn", "Umfrage
                   "Ergebnis zuerst", "Hook · Content", "Lohnt sich Content?", "Du bist hier",
                   "Umfrage · Was hält dich ab", "Riesenvorteil", "Halbtagsjob", "Wer schreibt das?", "Nicht im Prompt", "Zoom gefunden", "Du chattest",
                   "Anfänger im Vorteil"}
-KOPF_AUSNAHMEN = {"Titel", "First Mover · Chance", "Video · Unternehmensathlet", "Deal", "Code merken", "Kein System", "Wendepunkt",
+KOPF_AUSNAHMEN = {"Titel", "First Mover · Chance", "First Mover · Ankündigung", "Video · Unternehmensathlet", "Deal", "Code merken", "Kein System", "Wendepunkt",
                   "Vertrauen braucht Zeit?", "Von Hand schneller", "KI klingt nach KI", "Likes, keine Kunden", "Nie LinkedIn", "Klingt nach KI", "Kennt dich nicht", "Wer gewinnt",
                   "Nur der richtige Prompt", "Technik und Pflege", "Bedienen ist leicht", "Platzhalter Einstieg", "Case-Teaser", "Einmal aufbauen", "Marktanker", "Dein Invest", "Garantie 2027",
                   "Kalender offen", "Proof · Gruppen-Chat", "Referenz nach Invest", "Code einlösen", "Boni nach Einwand", "Live Q&A"}
