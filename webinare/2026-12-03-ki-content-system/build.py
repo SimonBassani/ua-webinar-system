@@ -426,10 +426,10 @@ neu("Social Proof früh", "A", f"Social Proof gleich am Anfang. Über 250 Selbst
     + f'<div style="margin-top:40px;flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:20px">{"".join(stimme(k) for k in ("florian", "rebecca", "caro_moritz", "barbara", "sandra_dirk"))}</div>')
 
 # Alex 30.11.: LinkedIn den anderen Plattformen gegenüberstellen, statt nach Sicherheit zu fragen
-stufen("Umfrage 1", "M", "Umfrage im Chat: Wo hast du deinen letzten Kunden kennengelernt? LinkedIn, Instagram, TikTok oder Facebook, Empfehlung oder offline. Antworten vorlesen. So vergleicht der Chat LinkedIn selbst mit den anderen Plattformen.", 2,
+stufen("Umfrage 1", "M", "Umfrage im Chat: Auf welcher Social-Media-Plattform siehst du für dich gerade das größte Potenzial für Kundengewinnung? LinkedIn, Instagram, TikTok oder Facebook. Antworten vorlesen. So vergleicht der Chat LinkedIn selbst mit den anderen Plattformen.", 2,
        lambda k: eyebrow("Umfrage im Chat")
-       + h2(f"Wo hast du deinen {tuerkis('letzten Kunden')} kennengelernt?", 84, 30)
-       + antworten(["LinkedIn", "Instagram", "TikTok oder Facebook", "Empfehlung oder offline"], sichtbar=k >= 2), STIL_MITTE)
+       + h2(f"Auf welcher Social-Media-Plattform siehst du für dich gerade {tuerkis('das größte Potenzial')} für Kundengewinnung?", 72, 30)
+       + antworten(["LinkedIn", "Instagram", "TikTok", "Facebook"], sichtbar=k >= 2), STIL_MITTE)
 
 neu("Umfrage 2", "M", "Zweite Umfrage. Die Antworten sind unsere Einwand-Landkarte für den Rest des Webinars.",
     eyebrow("Umfrage im Chat")
@@ -2032,7 +2032,6 @@ ABLAUF = [
     # 6. Teil 2 · Klingt das nach mir?
     ("Kapitel 2", "alle"), ("Klingt nach KI", "alle"), ("Bei diesen schon", "alle"), ("Kennt dich nicht", "alle"),
     ("Deine Stimme", "alle"), ("Gleiche KI", "alle"), ("Quiz · Von Hand", "alle"), ("Nicht im Prompt", "alle"), ("Wer gewinnt", "alle"),
-    ("Kundenbeispiel · Reaktion", "alle"),
     # 7. Teil 3 · Ganz einfach
     ("Kapitel 3", "alle"), ("Nur der richtige Prompt", "alle"), ("Freelancer oder Mitarbeiter", "alle"), ("Technik und Pflege", "alle"),
     ("Denkfehler · KI-Content", "alle"), ("Zoom gefunden", "alle"), ("Keine Erfahrung · Vorteil", "alle"), ("Du chattest", "alle"), ("Chat-Demo · Eingabe", "alle"), ("Chat-Demo · Wissen", "alle"), ("Chat-Demo · Formate", "alle"), ("Chat-Demo · Hooks", "alle"), ("Chat-Demo · LinkedIn", "alle"), ("Chat-Demo · Abschicken", "alle"), ("Chat-Demo · Lernen", "alle"), ("Die Rechnung", "alle"),
