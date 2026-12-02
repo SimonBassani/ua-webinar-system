@@ -1933,10 +1933,10 @@ def screen_oder_offen(name, text, hoehe=BOX_H):
 
 
 # Alex 02.12.: Kundenbeispiel Instagram, Profil und Beitrag (Screenshots nur privat)
-neu("Kundenbeispiel · Reaktion", "A", f"Kundenbeispiel {r('rebecca', 'name')}: Sie war frustriert vom Thema Content. Heute ist sie mit ihrem Thema erfolgreich auf Instagram. Links ihr Profil, rechts ein Beitrag und die Reaktion ihrer Community.",
-    eyebrow("Kundenbeispiel") + h2(f"Ein Beitrag. {m('Und die Reaktion darauf.')}", 84)
+neu("Kundenbeispiel · Reaktion", "A", f"Kundenbeispiel {r('rebecca', 'name')}: Sie war frustriert vom Thema Content. Heute ist sie mit ihrem Thema erfolgreich auf Instagram. Links ihr Profil, rechts ihre Reels und die Aufrufe.",
+    eyebrow("Kundenbeispiel") + h2(f"Ihr Profil. {m('Und die Reichweite ihrer Reels.')}", 84)
     + reihe(screen_oder_offen("rebecca_instagram_profil", f"{r('rebecca', 'name')}: Instagram-Profil mit Followerzahl (Screenshot)"),
-            screen_oder_offen("rebecca_instagram_beitrag", f"{r('rebecca', 'name')}: starker Beitrag mit Kommentaren der Community (Screenshot)"), hoehe=BOX_H))
+            screen_oder_offen("rebecca_instagram_beitrag", f"{r('rebecca', 'name')}: Reels mit Aufrufen (Screenshot)"), hoehe=BOX_H))
 
 # ---- Teil 3 · Ganz einfach (Liste Michael 22.11.) --------------------------------------------------------------
 neu("Nur der richtige Prompt", "M", "Jetzt denkst du vielleicht: Dann brauche ich also nur den richtigen Prompt.",
