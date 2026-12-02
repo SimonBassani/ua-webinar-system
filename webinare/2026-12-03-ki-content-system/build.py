@@ -842,23 +842,34 @@ neu("Wer wir sind", "A/M", "Bevor wir zeigen, wie wir mit Leuten arbeiten: kurz,
             gruender("Alex", "LEISTUNGSSPORT & PERFORMANCE", ["Sportökonom, Trainingstherapeut", "Über 100 Gespräche mit Leistungssportlern"], foto("alex", 230)), gap=36, top=44)
     + '<div style="margin-top:32px">' + pille(f'<span style="display:inline-flex;align-items:center;gap:16px">{kunden_bild(44)}250+ Kunden aus verschiedenen Branchen erfolgreich begleitet</span>') + "</div>")
 
-def first_mover_chance(label, satz, vorne, bild_breite=820, groesse=84):
+# Michael 02.12.: Stempel auf Folie 8, rechts oben, leicht gedreht (Terracotta = Dringlichkeit)
+STEMPEL_PLAETZE = ("<style>@keyframes plaetzeRein{0%{opacity:0;transform:rotate(10deg) scale(2.2)}"
+                   "70%{opacity:1;transform:rotate(10deg) scale(.94)}100%{opacity:1;transform:rotate(10deg) scale(1)}}</style>"
+                   '<div style="position:absolute;right:110px;top:90px;transform:rotate(10deg);z-index:5;'
+                   'animation:plaetzeRein .45s cubic-bezier(.3,1.4,.5,1) .4s both;padding:9px;border:5px solid #E8917A;border-radius:20px;'
+                   'box-shadow:0 0 50px -10px rgba(232,145,122,.5)">'
+                   '<div style="border:2px solid #E8917A;border-radius:12px;padding:18px 34px;text-align:center;color:#E8917A;'
+                   'text-transform:uppercase;font-weight:800;letter-spacing:.04em;line-height:1.05">'
+                   '<div style="font-size:64px">5 Plätze</div><div style="font-size:34px;margin-top:8px">bereits vergeben</div></div></div>')
+
+
+def first_mover_chance(label, satz, vorne, bild_breite=820, groesse=84, extra=""):
     """Masterclass-Box links, Satz rechts. vorne = Teil des Satzes vor der farbigen Stelle."""
     neu(label, "A", satz,
     f'<div style="flex-shrink:0;width:{bild_breite}px;display:flex;justify-content:center">'
     f'<img src="{bild(BILDER / "ki-content-masterclass-frei.png", 1600)}" alt="KI Content Masterclass" '
     'style="height:860px;width:auto;filter:drop-shadow(0 40px 60px rgba(0,0,0,.7))"></div>'
     + f'<div style="flex:1">{eyebrow("Deine Chance")}'
-    + h2(f"{vorne} {m('einer von 10 First Movern')} zu werden.", groesse, 24) + "</div>",
-    "padding:80px 96px;background:radial-gradient(1100px 760px at 25% 50%, #152C20, #0D0D0D);display:flex;align-items:center;gap:60px")
+    + h2(f"{vorne} {m('einer von 10 First Movern')} zu werden.", groesse, 24) + "</div>" + extra,
+    "padding:80px 96px;background:radial-gradient(1100px 760px at 25% 50%, #152C20, #0D0D0D);display:flex;align-items:center;gap:60px;position:relative")
 
 
 first_mover_chance("First Mover · Chance", "Du hast jetzt die Möglichkeit, einer von 10 First Movern zu werden.", "Du hast jetzt die Möglichkeit,")
 # Michael 01.12.: Ankündigung vorne im Webinar, gleiche Folie mit „heute am Ende“
-first_mover_chance("First Mover · Ankündigung", "Du hast heute am Ende die Möglichkeit, einer von 10 First Movern zu werden.",
+first_mover_chance("First Mover · Ankündigung", "Du hast heute am Ende die Möglichkeit, einer von 10 First Movern zu werden. Der Stempel: 5 Plätze sind bereits vergeben.",
                    # Umbruch fest (Michael 01.12.): „Ende die Möglichkeit,“ in einer Zeile, dafür Bild etwas schmaler
                    '<span style="white-space:nowrap">Du hast heute am</span><br><span style="white-space:nowrap">Ende die Möglichkeit,</span>',
-                   bild_breite=660, groesse=80)
+                   bild_breite=660, groesse=80, extra=STEMPEL_PLAETZE)
 
 neu("Zertifiziert", "A/M", "Und damit du dich darauf verlassen kannst: Wir sind unabhängig vom TÜV Rheinland zertifiziert.",
     f'<div style="text-align:center">{eyebrow("Die Unternehmensathleten")}</div>'
@@ -1644,8 +1655,8 @@ stufen("Content bringt Kunden", "A", "Wichtig für unseren Titel, wir haben dami
 
 
 mitnehmen = ["Warum KI auf LinkedIn gerade alles auf null setzt.", "Wie KI nach dir klingt.",
-             "Warum es ein Vorteil ist, wenn du mit KI noch nie gearbeitet hast."]
-stufen("Was du heute mitnimmst", "M", "Was du heute mitnimmst. Erstens: Warum KI auf LinkedIn gerade alles auf null setzt. Zweitens: Wie KI nach dir klingt. Drittens: Warum es ein Vorteil ist, wenn du mit KI noch nie gearbeitet hast. Jeden Punkt einzeln einblenden.", 4,
+             "Warum du dich nicht mit Technik herumschlagen musst, egal, wo du gerade stehst."]  # Michael 02.12.
+stufen("Was du heute mitnimmst", "M", "Was du heute mitnimmst. Erstens: Warum KI auf LinkedIn gerade alles auf null setzt. Zweitens: Wie KI nach dir klingt. Drittens: Warum du dich nicht mit Technik herumschlagen musst, egal, wo du gerade stehst. Damit holen wir Technik-Einwände früh ab. Jeden Punkt einzeln einblenden.", 4,
        lambda k: eyebrow("Bevor wir starten") + h2(f"Was du heute {m('mitnimmst.')}", 84)
        + reihe(*[karte(tt, "", "mint", lab, sichtbar=k > j + 1, size=44)
                  for j, (lab, tt) in enumerate(zip(["Erstens", "Zweitens", "Drittens"], mitnehmen))], hoehe=BOX_H))
@@ -1711,8 +1722,8 @@ neu("Nie LinkedIn", "M", "Das Problem war nie LinkedIn. Es war der Aufwand. Und 
 
 # ---- Einleitung · Platzhalter statt Hook (Michael 22.11.) ----------------------------------------------------
 # Alex 02.12.: Big-Domino-Satz statt Platzhalter
-neu("Platzhalter Einstieg", "A", "2027 bringt nur noch Content Kunden, der nach dir klingt. Und genau den kann KI jetzt für dich schreiben.",
-    zitat(f"2027 bringt nur noch Content Kunden, der {w('nach dir klingt.')}<br>{m('Und genau den kann KI jetzt für dich schreiben.')}", 84), STIL_MITTE)
+neu("Platzhalter Einstieg", "A", "2027 bringt nur noch jener Content Kunden, der nach dir klingt. Und genau den kann KI jetzt für dich schreiben.",
+    zitat(f"2027 bringt nur noch jener Content Kunden, der {w('nach dir klingt.')}<br>{m('Und genau den kann KI jetzt für dich schreiben.')}", 84), STIL_MITTE)
 
 # ---- Teil 2 · Klingt das nach mir? (Liste Michael 22.11.) -----------------------------------------------------
 neu("Klingt nach KI", "A", "Der größte Einwand: Das klingt doch alles nach KI.",
