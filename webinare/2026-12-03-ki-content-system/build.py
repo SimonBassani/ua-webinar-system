@@ -142,7 +142,7 @@ def live_badge(t="Live-Demo"):
 REF_DATEI = WURZEL / "deck" / "referenzen" / "lps-referenzen.json"
 REF_REIHE = ["florian", "rebecca", "bettina", "caro_moritz", "barbara", "christine", "thorsten", "sandra_dirk", "chat", "jeanette"]
 KUNDEN_BILD = WURZEL / "deck" / "referenzen" / "fotos" / "kunden-avatare.png"   # echte Kunden: nur lokal
-REF = {k: {"name": f"[Referenz {i}]", "rolle": "[Rolle]", "ergebnis": "[Ergebnis]", "zusatz": "[Zeitraum]",
+REF = {k: {"name": f"[Referenz {i}]", "rolle": "[Rolle]", "ergebnis": "[Ergebnis]", "zusatz": "[Details]",
                "zitat": "[Zitat]", "hebel": "[Der Hebel]", "vorher": "[vorher]", "heute": "[heute]", "nachsatz": "[Nachsatz]"}
            for i, k in enumerate(REF_REIHE, 1)}
 if PRIVAT and REF_DATEI.exists():
@@ -151,6 +151,11 @@ if PRIVAT and REF_DATEI.exists():
 
 def r(key, feld):
     return REF[key].get(feld, "")
+
+
+def kc(key, feld):
+    """Fassung nur für dieses Webinar (Feld „kc_…“ in der privaten Datei), sonst das normale Feld. Deck 27.10. bleibt unberührt."""
+    return REF[key].get(f"kc_{feld}") or r(key, feld)
 
 
 def ref_foto(key, px=190, rand=MINT):
@@ -416,14 +421,17 @@ def stimme(key):
     # Feste Zeilen: Foto, Name (eine Zeile), Ergebnis (max. zwei Zeilen), Zusatz. So stehen alle Karten auf denselben Linien.
     return (f'<div style="background:#131312;border:1px solid #34322F;border-radius:24px;padding:44px 20px 30px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:18px">'
             f'{ref_foto(key, 190)}<div style="font-size:32px;font-weight:700;white-space:nowrap">{r(key, "name")}</div>'
-            f'<div style="font-size:30px;font-weight:600;color:{MINT};line-height:1.25;min-height:2.5em">{r(key, "ergebnis")}</div>'
-            f'<div style="font-size:23px;line-height:1.35;color:#8C8780">{r(key, "zusatz") or r(key, "rolle")}</div></div>')
+            f'<div style="font-size:34px;font-weight:600;color:{MINT};line-height:1.25;min-height:2.5em">{kc(key, "ergebnis")}</div>'
+            f'<div style="font-size:26px;line-height:1.35;color:#8C8780">{kc(key, "zusatz")}</div></div>')
 
 
-neu("Social Proof früh", "A", f"Social Proof gleich am Anfang. Über 250 Selbstständige haben mit uns ihre Kundengewinnung aufgebaut. Ein paar davon: {r('florian', 'name')}, {r('rebecca', 'name')}, {r('caro_moritz', 'name')}, {r('barbara', 'name')}, {r('sandra_dirk', 'name')}. Sie saßen vor einigen Monaten genau da, wo du heute sitzt.",
+PROOF_FRUEH = ("barbara", "caro_moritz", "rebecca", "sandra_dirk")   # Alex 02.12.: Bettina und Florian vorerst raus
+
+
+neu("Social Proof früh", "A", f"Social Proof gleich am Anfang. Über 250 Selbstständige haben mit uns ihre Kundengewinnung aufgebaut. Ein paar davon: {', '.join(r(k, 'name') for k in PROOF_FRUEH)}. Sie saßen vor einigen Monaten genau da, wo du heute sitzt.",
     h2(f"Über {m('250 Coaches, Berater, B2B-Dienstleister')} erfolgreich in ihrem Business begleitet.", 70)
     + sub(hell("Viele von ihnen saßen vor ein paar Monaten genau da, wo du heute sitzt."), 32, 20)
-    + f'<div style="margin-top:40px;flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:20px">{"".join(stimme(k) for k in ("florian", "rebecca", "caro_moritz", "barbara", "sandra_dirk"))}</div>')
+    + f'<div style="margin-top:40px;flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:28px">{"".join(stimme(k) for k in PROOF_FRUEH)}</div>')
 
 # Alex 30.11.: LinkedIn den anderen Plattformen gegenüberstellen, statt nach Sicherheit zu fragen
 stufen("Umfrage 1", "M", "Umfrage im Chat: Auf welcher Social-Media-Plattform siehst du für dich gerade das größte Potenzial für Kundengewinnung? LinkedIn, Instagram, TikTok oder Facebook. Antworten vorlesen. So vergleicht der Chat LinkedIn selbst mit den anderen Plattformen.", 2,
@@ -598,15 +606,19 @@ def umsatz_beleg(hoehe):
             f'justify-content:center;{MONO}font-size:20px;color:{GELB}">SCREENSHOT UMSATZ</div>')
 
 
-stufen("Case-Teaser", "A", f"Nur einer, als Vorgriff. {r('caro_moritz', 'name')} kamen mit {r('caro_moritz', 'vorher')} im Monat zu uns. Heute sind es {r('caro_moritz', 'heute')}. Am Ende zeigen wir euch, was sich konkret verändert hat.", 2,
+stufen("Case-Teaser", "A", f"Nur einer, als Vorgriff. {r('caro_moritz', 'name')} kamen mit {r('caro_moritz', 'vorher')} im Monat zu uns. Heute sind es {kc('caro_moritz', 'heute')}. {kc('caro_moritz', 'follower')}. Der Hebel: {kc('caro_moritz', 'hebel')}. Am Ende zeigen wir euch, was sich konkret verändert hat.", 2,
        lambda k: f'<div style="margin-top:30px;display:flex;align-items:center;gap:70px;flex:1">{ref_foto("caro_moritz", 340)}'
        f'<div style="flex:1">' + h2(f'<span style="white-space:nowrap">{r("caro_moritz", "name")}</span>', 64, 0)
+       + f'<div style="margin-top:8px;font-size:28px;color:#8C8780">{kc("caro_moritz", "rolle")}</div>'
        # Vorher-Betrag zuerst, Pfeil und Heute-Betrag im zweiten Schritt; Beträge nie umbrechen
        + f'<div style="margin-top:26px;display:flex;align-items:baseline;gap:30px;font-weight:700;white-space:nowrap"><span style="font-size:80px;color:#8C8780">{r("caro_moritz", "vorher")}</span>'
-       f'<span style="{unsichtbar(k >= 2)}font-size:60px;color:{MINT}">→</span><span style="{unsichtbar(k >= 2)}font-size:120px;color:{MINT}">{r("caro_moritz", "heute")}</span></div>'
+       f'<span style="{unsichtbar(k >= 2)}font-size:60px;color:{MINT}">→</span><span style="{unsichtbar(k >= 2)}font-size:120px;color:{MINT}">{kc("caro_moritz", "heute")}</span></div>'
        f'<div style="margin-top:8px;font-size:30px;color:#B4AFA6">Umsatz im Monat</div>'
-       + f'<div style="{unsichtbar(k >= 2)}margin-top:30px">{umsatz_beleg(170)}</div>'
-       + sub("Am Ende zeigen wir dir, was sich konkret verändert hat.", 34, 36) + "</div></div>")
+       + f'<div style="{unsichtbar(k >= 2)}margin-top:26px;font-size:34px;font-weight:600">{kc("caro_moritz", "follower")}</div>'
+       + f'<div style="{unsichtbar(k >= 2)}margin-top:24px;padding-top:18px;border-top:1px solid #34322F"><div style="{MONO}font-size:16px;letter-spacing:.14em;color:{MINT}">DER HEBEL</div>'
+         f'<div style="margin-top:8px;font-size:30px;color:#E4E0D8">{kc("caro_moritz", "hebel")}</div></div>'
+       + f'<div style="{unsichtbar(k >= 2)}margin-top:26px">{umsatz_beleg(130)}</div>'
+       + sub("Am Ende zeigen wir dir, was sich konkret verändert hat.", 30, 26) + "</div></div>")
 
 agenda = [("01", "Foundation", "Wo du wirklich stehst und was du verkaufst."),
           ("02", "Voller Kalender", "Qualifizierte Gespräche mit Framework, geplant statt erhofft."),
@@ -962,12 +974,12 @@ neu("Einmal aufbauen", "A", "Das Beste daran: Du baust dieses System einmal auf 
     + sub(f"Das System gehört dir. {w('Es läuft komplett ohne uns, ohne monatliche Kosten.')}", 38, 50).replace("max-width:1500px", "max-width:1500px;text-align:center;margin-left:auto;margin-right:auto"),
     GRUEN.replace("justify-content:center", "justify-content:center;align-items:center"))
 
-DREI = ["caro_moritz", "bettina", "sandra_dirk"]
+DREI = ["caro_moritz", "rebecca", "barbara"]   # Alex 02.12.
 
 
 def drei(key, feld):
     """Feld für die Folie „Drei Cases“: eigene Fassung („drei_…“), sonst das normale Feld."""
-    return REF[key].get(f"drei_{feld}", r(key, feld))
+    return REF[key].get(f"kc_drei_{feld}") or REF[key].get(f"drei_{feld}") or r(key, feld)
 
 
 def case_karte(key):
@@ -976,7 +988,7 @@ def case_karte(key):
             f'<div style="font-size:42px;font-weight:700">{r(key, "name")}</div>'
             + (f'<div style="font-size:24px;color:#8C8780">{drei(key, "rolle")}</div>' if drei(key, "rolle") else "")
             # Ergebnis immer zwei Zeilen hoch, Ergebnis unten bündig: so stehen die Texte darunter in allen Karten auf einer Linie
-            + f'<div style="height:2.2em;display:flex;align-items:flex-end;justify-content:center;font-size:52px;font-weight:700;line-height:1.1;color:{MINT}"><div>{drei(key, "ergebnis")}</div></div>'
+            + f'<div style="height:2.2em;display:flex;align-items:flex-end;justify-content:center;font-size:44px;font-weight:700;line-height:1.1;color:{MINT}"><div>{drei(key, "ergebnis")}</div></div>'
             f'<div style="font-size:24px;line-height:1.45;color:#B4AFA6">{drei(key, "hebel")}</div></div>')
 
 
@@ -1041,10 +1053,19 @@ neu("Garantie", "A", "Wir lassen niemanden am Anfang stehen. Kein ROI nach 90 Ta
 neu("Return", "M", "Der Trichter von vorhin. Gleiche Optik, gleiche Werte.",
     eyebrow("Zur Erinnerung") + h2(f"Aus 100 Nachrichten werden {m('3 bis 4 Termine.')}", 72) + trichter(4))
 
-for k in (1, 2, 3):
-    proof("Referenz nach Invest", "A", f"Erst nur die Frage: Denkst du, für {r('florian', 'name')} hat es sich gelohnt? Dann {r('florian', 'ergebnis')} {r('florian', 'zusatz')}. Dann der Screenshot als Beweis. Danach Kalender öffnen.",
-          "florian", f"Erinnerst du dich an {r('florian', 'name')}?", f"Denkst du, für {r('florian', 'name')} {m('hat es sich gelohnt?')}", mit_screen=True, k=k,
-          extra=kurze_mitteilung("noti-florian", 1) if k == 3 else "")
+def referenz_invest(k):
+    """Stufe 1 nur die Frage, Stufe 2 Foto und Zitat vorher, Stufe 3 Zitat heute."""
+    key = "barbara"
+    return (f'<div style="flex:1;display:flex;align-items:center;gap:90px"><div style="flex:1">'
+            + eyebrow(f"Erinnerst du dich an {r(key, 'name')}?") + h2(f"Denkst du, für {r(key, 'name')} {m('hat es sich gelohnt?')}", 64, 24)
+            + f'<div style="{unsichtbar(k >= 2)}margin-top:44px;font-size:36px;line-height:1.4;color:#8C8780">„{kc(key, "zitat_vorher")}“</div>'
+            + f'<div style="{unsichtbar(k >= 3)}margin-top:30px;font-size:44px;font-weight:600;line-height:1.35;color:{MINT}">„{kc(key, "zitat_heute")}“</div>'
+            + f'</div><div style="{unsichtbar(k >= 2)}display:flex;flex-direction:column;align-items:center;gap:18px">{ref_foto(key, 360)}'
+            f'<div style="font-size:44px;font-weight:700">{r(key, "name")}</div><div style="font-size:24px;color:#8C8780">{kc(key, "drei_rolle")}</div></div></div>')
+
+
+stufen("Referenz nach Invest", "A", f"Erst nur die Frage: Denkst du, für {r('barbara', 'name')} hat es sich gelohnt? Dann ihr Satz von vorher: {kc('barbara', 'zitat_vorher')} Dann heute: {kc('barbara', 'zitat_heute')} Danach Kalender öffnen.",
+       3, referenz_invest, GRUEN)
 
 nicht = ["… du nur mal gucken willst, was es kostet.", "… du keine [X] Stunden pro Woche investieren kannst.",
          "… du keine Ratschläge annehmen willst.", "… du nicht bereit bist, in dich selbst zu investieren.",
@@ -1689,8 +1710,9 @@ neu("Nie LinkedIn", "M", "Das Problem war nie LinkedIn. Es war der Aufwand. Und 
     zitat(f"Das Problem war nie LinkedIn. Es war {c('der Aufwand.')}", 96), STIL_MITTE)
 
 # ---- Einleitung · Platzhalter statt Hook (Michael 22.11.) ----------------------------------------------------
-neu("Platzhalter Einstieg", "A", "Platzhalter. Hier gehört noch etwas hin, an der Stelle des alten Hooks.",
-    f'<div style="flex:1;display:flex">{offen("Platzhalter: Hier gehört noch eine Folie hin (statt des alten Hooks).", "1", 30)}</div>', STIL)
+# Alex 02.12.: Big-Domino-Satz statt Platzhalter
+neu("Platzhalter Einstieg", "A", "2027 bringt nur noch Content Kunden, der nach dir klingt. Und genau den kann KI jetzt für dich schreiben.",
+    zitat(f"2027 bringt nur noch Content Kunden, der {w('nach dir klingt.')}<br>{m('Und genau den kann KI jetzt für dich schreiben.')}", 84), STIL_MITTE)
 
 # ---- Teil 2 · Klingt das nach mir? (Liste Michael 22.11.) -----------------------------------------------------
 neu("Klingt nach KI", "A", "Der größte Einwand: Das klingt doch alles nach KI.",
@@ -1901,10 +1923,20 @@ stufen("Nicht im Prompt", "A", "Was macht den Unterschied? Pause. Das, was die K
 neu("Wer gewinnt", "A", "Wenn alle KI nutzen, gewinnt der, dessen KI ihn am besten kennt.",
     zitat(f"Wenn alle KI nutzen, gewinnt der, {m('dessen KI ihn am besten kennt.')}", 92), STIL_MITTE)
 
-neu("Kundenbeispiel · Reaktion", "A", "Kundenbeispiel: ein Beitrag und die Reaktion aus dem Netzwerk.",
+def screen_oder_offen(name, text, hoehe=BOX_H):
+    """Screenshot aus deck/referenzen/screens/ (nur privat), sonst ein Platzhalter."""
+    datei = WURZEL / "deck" / "referenzen" / "screens" / f"{name}.png"
+    if PRIVAT and datei.exists():
+        return (f'<div style="flex:1;display:flex;justify-content:center"><img src="{bild(datei, hoehe * 2)}" alt="" '
+                f'style="height:{hoehe}px;width:auto;border-radius:22px;box-shadow:0 30px 60px -25px #000"></div>')
+    return offen(text, "1", 24)
+
+
+# Alex 02.12.: Kundenbeispiel Instagram, Profil und Beitrag (Screenshots nur privat)
+neu("Kundenbeispiel · Reaktion", "A", f"Kundenbeispiel {r('rebecca', 'name')}: Sie war frustriert vom Thema Content. Heute ist sie mit ihrem Thema erfolgreich auf Instagram. Links ihr Profil, rechts ein Beitrag und die Reaktion ihrer Community.",
     eyebrow("Kundenbeispiel") + h2(f"Ein Beitrag. {m('Und die Reaktion darauf.')}", 84)
-    + reihe(offen("Kundenbeispiel: Beitrag (Screenshot, mit Freigabe)", "1", 24),
-            offen("Reaktion aus dem Netzwerk (Screenshot, mit Freigabe)", "1", 24), hoehe=BOX_H))
+    + reihe(screen_oder_offen("rebecca_instagram_profil", f"{r('rebecca', 'name')}: Instagram-Profil mit Followerzahl (Screenshot)"),
+            screen_oder_offen("rebecca_instagram_beitrag", f"{r('rebecca', 'name')}: starker Beitrag mit Kommentaren der Community (Screenshot)"), hoehe=BOX_H))
 
 # ---- Teil 3 · Ganz einfach (Liste Michael 22.11.) --------------------------------------------------------------
 neu("Nur der richtige Prompt", "M", "Jetzt denkst du vielleicht: Dann brauche ich also nur den richtigen Prompt.",
@@ -1956,9 +1988,12 @@ stufen("Die Rechnung", "M", "Die Rechnung. Vorher: ein bis zwei Stunden jeden Ta
                           + "".join(kanal_logo(n) for n in ("LinkedIn", "Instagram", "Facebook", "Newsletter")) + "</div>"),
                hoehe=440))
 
-neu("Kundenbeispiel · Technik", "M", "Kundenbeispiel: kein Technik-Mensch, und das System läuft.",
+neu("Kundenbeispiel · Technik", "M", f"Kundenbeispiel {r('barbara', 'name')}: kein Technik-Mensch, und das System läuft. Zitat vorlesen: {kc('barbara', 'zitat_kurz')}",
     eyebrow("Kundenbeispiel") + h2(f"Kein Technik-Mensch. {m('Und das System läuft.')}", 84)
-    + f'<div style="margin-top:50px;display:flex;height:440px">{offen("Kundenbeispiel: Foto, Name, Zitat (mit Freigabe)", "1", 24)}</div>')
+    + f'<div style="margin-top:50px;display:flex;align-items:center;gap:70px;height:440px">{ref_foto("barbara", 320)}'
+      f'<div style="flex:1"><div style="font-size:52px;line-height:1.3;font-weight:600">„{kc("barbara", "zitat_kurz")}“</div>'
+      f'<div style="margin-top:28px;font-size:34px;font-weight:700">{r("barbara", "name")}</div>'
+      f'<div style="margin-top:6px;font-size:26px;color:#8C8780">{kc("barbara", "drei_rolle")}</div></div></div>')
 
 stufen("Bedienen ist leicht", "M", "Bedienen ist leicht. Und aufbauen musst du es nicht allein. Das machen wir gemeinsam. Überleitung zum Angebot.", 2,
        lambda k: zitat(f"Bedienen ist leicht. <span style=\"{unsichtbar(k >= 2)}\">{m('Aufbauen machen wir gemeinsam.')}</span>", 100), STIL_MITTE)
@@ -2032,6 +2067,7 @@ ABLAUF = [
     # 6. Teil 2 · Klingt das nach mir?
     ("Kapitel 2", "alle"), ("Klingt nach KI", "alle"), ("Bei diesen schon", "alle"), ("Kennt dich nicht", "alle"),
     ("Deine Stimme", "alle"), ("Gleiche KI", "alle"), ("Quiz · Von Hand", "alle"), ("Nicht im Prompt", "alle"), ("Wer gewinnt", "alle"),
+    ("Kundenbeispiel · Reaktion", "alle"),   # Alex 02.12.: wieder drin, jetzt als Kundenbeispiel Instagram
     # 7. Teil 3 · Ganz einfach
     ("Kapitel 3", "alle"), ("Nur der richtige Prompt", "alle"), ("Freelancer oder Mitarbeiter", "alle"), ("Technik und Pflege", "alle"),
     ("Denkfehler · KI-Content", "alle"), ("Zoom gefunden", "alle"), ("Keine Erfahrung · Vorteil", "alle"), ("Du chattest", "alle"), ("Chat-Demo · Eingabe", "alle"), ("Chat-Demo · Wissen", "alle"), ("Chat-Demo · Formate", "alle"), ("Chat-Demo · Hooks", "alle"), ("Chat-Demo · LinkedIn", "alle"), ("Chat-Demo · Abschicken", "alle"), ("Chat-Demo · Lernen", "alle"), ("Die Rechnung", "alle"),
