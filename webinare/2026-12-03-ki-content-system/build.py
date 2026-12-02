@@ -559,9 +559,25 @@ stufen("Warum jetzt · KI", "M", "1998 das Internet, 2010 Social Media, jetzt KI
        + f'<div style="margin-top:40px;{"" if k >= 4 else "visibility:hidden"}">'
        + pille("Umfrage: Wie groß siehst du die Chance, die LinkedIn mit KI deinem Business bringt?") + '</div>')
 
-neu("Opportunity LinkedIn", "A", "Der Schwenk: Die größte Chance für Selbstständige mit einem Angebot, das verkauft, ist 2027 LinkedIn. Deine Kunden sind schon da. Die meisten nutzen es nur falsch.",
-    eyebrow("Die größte Chance 2027") + h2(f"Deine Kunden sind schon da. Auf {m('LinkedIn.')}", 110, 30)
-    + sub("Die meisten Selbstständigen nutzen<br>es nur falsch.", 44, 40)
+# Michael 02.12.: neue Aussage nach dem Frust-Block
+neu("KI macht es schlimmer", "M", "Viele setzen jetzt auf KI und machen alles nur noch schlimmer.",
+    zitat(f"Viele setzen jetzt auf KI und {c('machen alles nur noch schlimmer!')}", 96), STIL_MITTE)
+
+# Michael 02.12.: Wir sind der Proof of Concept. Nur LinkedIn, sonst nichts. Stufenweise.
+nur_linkedin = ["Keine Ads.", "Keine Website.", "Kein E-Mail-Marketing."]
+stufen("Proof of Concept", "A", "Wir sind der Proof of Concept. Die ersten Jahre haben wir ausschließlich auf LinkedIn gesetzt. "
+       "Wir haben keine Ads geschaltet. Hatten keine Website. Machten kein E-Mail-Marketing. Ausschließlich LinkedIn. "
+       "Und seither haben wir über 250 Kunden erfolgreich begleitet und über 1 Million Umsatz allein mit LinkedIn gemacht.", 6,
+       lambda k: eyebrow("Unsere Geschichte") + h2(f"Wir sind der {m('Proof of Concept.')}", 96, 30)
+       + sub("Die ersten Jahre haben wir ausschließlich auf LinkedIn gesetzt.", 36, 26)
+       + reihe(*[karte(f'<span style="white-space:nowrap">{t_}</span>', "", "neutral", "", sichtbar=k >= j + 2, size=40) for j, t_ in enumerate(nur_linkedin)], hoehe=150, top=44)
+       + f'<div style="{unsichtbar(k >= 5)}margin-top:34px;font-size:44px;font-weight:700">Ausschließlich {m("LinkedIn.")}</div>'
+       + reihe(karte('<span style="white-space:nowrap">' + "Über 250 Kunden" + '</span>', "erfolgreich begleitet.", "mint", "Seither", sichtbar=k >= 6, size=60, text_size=32),
+               karte('<span style="white-space:nowrap">' + "Über 1 Mio. € Umsatz" + '</span>', "allein mit LinkedIn.", "mint", "Seither", sichtbar=k >= 6, size=60, text_size=32), hoehe=330, top=28))
+
+neu("Opportunity LinkedIn", "A", "Der Schwenk: Die größte Chance für Selbstständige mit einem Angebot, das verkauft, ist 2027 LinkedIn. Auch deine potenziellen Kunden sind auf LinkedIn. Und KI kann dir die Freude an dieser Plattform zurückgeben.",
+    eyebrow("Die größte Chance 2027") + h2(f"Auch deine potenziellen Kunden sind {m('auf LinkedIn.')}", 100, 30)
+    + sub("Und KI kann dir die Freude an<br>dieser Plattform zurückgeben.", 44, 40)
     # LinkedIn-Würfel (eigenes Bild, schwarzer Hintergrund freigestellt)
     + f'<img src="{bild(BILDER / "linkedin-wuerfel.png", 640)}" alt="" style="position:absolute;right:260px;bottom:150px;width:440px;height:auto;'
       'filter:drop-shadow(0 40px 60px rgba(0,0,0,.55))">', GRUEN + ";position:relative;overflow:hidden")
@@ -2112,7 +2128,7 @@ ABLAUF = [
     # 2. Zustand abholen (wie 27.10.; Marktlage und „Kein System“ gestrichen)
     ("Zustand · LinkedIn", "alle"), ("Umfrage 1", "alle"),
     # 3. Content auf LinkedIn, KI als nächstes Schreibwerkzeug
-    ("LinkedIn ist tot?", "alle"), ("Frust · Content", "alle"), ("Lohnt sich Content?", "alle"), ("Opportunity LinkedIn", "alle"),
+    ("LinkedIn ist tot?", "alle"), ("Frust · Content", "alle"), ("KI macht es schlimmer", "alle"), ("Lohnt sich Content?", "alle"), ("Proof of Concept", "alle"), ("Opportunity LinkedIn", "alle"),
     ("Schreibwerkzeuge", "alle"), ("Von Hand schneller", "alle"), ("Du bist hier", "alle"),
     # 4. KI-Warnung, Agenda, Case, Filter (Wendepunkt, Chancen-Fenster und Chancen-Umfrage gestrichen)
     ("KI ersetzt nichts", "alle"), ("Heute · Drei Dinge", "alle"), ("Case-Teaser", "alle"), ("Für wen das ist", "alle"),
@@ -2178,7 +2194,7 @@ AUSSAGE_FOLIEN = {"Hook", "Zustand · Kalender", "Zustand · LinkedIn", "Umfrage
                   "Umfrage · Was hält dich ab", "Riesenvorteil", "Halbtagsjob", "Wer schreibt das?", "Nicht im Prompt", "Zoom gefunden", "Du chattest",
                   "Anfänger im Vorteil"}
 KOPF_AUSNAHMEN = {"Titel", "First Mover · Chance", "First Mover · Ankündigung", "Video · Unternehmensathlet", "Deal", "Code merken", "Kein System", "Wendepunkt",
-                  "Vertrauen braucht Zeit?", "Von Hand schneller", "KI klingt nach KI", "Likes, keine Kunden", "Nie LinkedIn", "Klingt nach KI", "Kennt dich nicht", "Wer gewinnt",
+                  "Vertrauen braucht Zeit?", "Von Hand schneller", "KI klingt nach KI", "Likes, keine Kunden", "Nie LinkedIn", "KI macht es schlimmer", "Klingt nach KI", "Kennt dich nicht", "Wer gewinnt",
                   "Nur der richtige Prompt", "Technik und Pflege", "Bedienen ist leicht", "Platzhalter Einstieg", "Case-Teaser", "Kundenbeispiel · Reaktion", "Einmal aufbauen", "Marktanker", "Dein Invest", "Garantie 2027",
                   "Kalender offen", "Proof · Gruppen-Chat", "Referenz nach Invest", "Code einlösen", "Boni nach Einwand", "Live Q&A"}
 EYEBROW_ANFANG = re.compile(r"<div style=\"[^\"]*font-size:15px;letter-spacing:\.16em;text-transform:uppercase[^\"]*\">[^<]*</div>")
