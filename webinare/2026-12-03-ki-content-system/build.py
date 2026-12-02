@@ -315,10 +315,13 @@ neu("Titel", "A", "Willkommen! Heute zeigen wir euch das KI-Content-System, mit 
     + countdown(ziel="2026-12-03T09:36:00+01:00").replace("top:130px;right:130px;z-index:3;text-align:center", "top:768px;left:96px;z-index:3;text-align:left"),
     "padding:0;position:relative;overflow:hidden;background:#0D0D0D")
 
+# Videos liegen in video/ neben build.py. Pfad relativ zum Deck, damit es auch in der privaten Fassung (deck/referenzen/…) läuft.
+VIDEO_PFAD = Path(os.path.relpath(Path(__file__).resolve().parent / "video", ZIEL.parent)).as_posix()
+
 # Video füllt die ganze Folie, ohne Eyebrow. Das Video selbst kommt noch.
 neu("Video · Unternehmensathlet", "A", "Unternehmensathlet-Video abspielen. Vermittelt sofort unsere Werte, filtert und unterscheidet uns von anderen.",
     # Das Video liegt neben dem Deck (video/…, nicht im Repo, auf OneDrive). Startet beim Hinblättern, Klick = Pause.
-    '<video class="folien-video" src="video/trailer-ein-ua-ist-fuer-mich.mp4" preload="auto" playsinline '
+    f'<video class="folien-video" src="{VIDEO_PFAD}/trailer-ein-ua-ist-fuer-mich.mp4" preload="auto" playsinline '
     'style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video>'
     f'<div class="video-play" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none">'
     f'<div style="width:150px;height:150px;border-radius:50%;background:{MINT};display:flex;align-items:center;justify-content:center">'
@@ -864,7 +867,8 @@ def first_mover_chance(label, satz, vorne, bild_breite=820, groesse=84, extra=""
     "padding:80px 96px;background:radial-gradient(1100px 760px at 25% 50%, #152C20, #0D0D0D);display:flex;align-items:center;gap:60px;position:relative")
 
 
-first_mover_chance("First Mover · Chance", "Du hast jetzt die Möglichkeit, einer von 10 First Movern zu werden.", "Du hast jetzt die Möglichkeit,")
+first_mover_chance("First Mover · Chance", "Du hast jetzt die Möglichkeit, einer von 10 First Movern zu werden. Der Stempel: 5 Plätze sind bereits vergeben.", "Du hast jetzt die Möglichkeit,",
+                   extra=STEMPEL_PLAETZE)  # Michael 02.12.: Stempel wie auf Folie 8
 # Michael 01.12.: Ankündigung vorne im Webinar, gleiche Folie mit „heute am Ende“
 first_mover_chance("First Mover · Ankündigung", "Du hast heute am Ende die Möglichkeit, einer von 10 First Movern zu werden. Der Stempel: 5 Plätze sind bereits vergeben.",
                    # Umbruch fest (Michael 01.12.): „Ende die Möglichkeit,“ in einer Zeile, dafür Bild etwas schmaler
@@ -951,7 +955,6 @@ def stimme_gross(key):
 
 
 # Pfad vom gebauten Deck zum Video-Ordner (die private Fassung liegt woanders als die öffentliche)
-VIDEO_PFAD = Path(os.path.relpath(Path(__file__).resolve().parent / "video", ZIEL.parent)).as_posix()
 # Michael 01.12.: Video statt zwei Referenzen mit Fotos. Das Video liegt nur lokal neben dem Deck (video/…, nicht im Repo).
 neu("Stimmen · Umsetzungsbegleitung", "A", "Stimmen aus unserer Umsetzungsbegleitung. Video abspielen, es startet beim Hinblättern. Klick aufs Video = Pause.",
     f'<div style="flex:1;display:flex;flex-direction:column;justify-content:center">{eyebrow("Aus unserer Umsetzungsbegleitung")}'
@@ -1078,7 +1081,7 @@ def referenz_invest(k):
 stufen("Referenz nach Invest", "A", f"Erst nur die Frage: Denkst du, für {r('barbara', 'name')} hat es sich gelohnt? Dann ihr Satz von vorher: {kc('barbara', 'zitat_vorher')} Dann heute: {kc('barbara', 'zitat_heute')} Danach Kalender öffnen.",
        3, referenz_invest, GRUEN)
 
-nicht = ["… du nur mal gucken willst, was es kostet.", "… du keine [X] Stunden pro Woche investieren kannst.",
+nicht = ["… du nur mal gucken willst, was es kostet.", "… du keine 3 Stunden pro Woche investieren kannst.",
          "… du keine Ratschläge annehmen willst.", "… du nicht bereit bist, in dich selbst zu investieren.",
          "… du erst perfekt sein willst, bevor du loslegst.", "… du dir sicher bist, dass du es allein besser kannst."]
 stufen("Buch dir keinen Call, wenn", "A", "Ganz klare Qualifizierung. Wir nehmen nicht jeden. Jeden Punkt einzeln.", 7,
@@ -1546,11 +1549,11 @@ stufen("Hook · Content", "A", "Bevor wir loslegen: Heute geht es um eine Frage,
 heute_drei = ["Warum LinkedIn und KI gerade noch einmal alles verändern.",
               "Wie die KI nach dir klingt. Statt generischem Einheitsbrei.",
               "Wie einfach so ein System im Alltag für dich funktioniert."]
-stufen("Heute · Drei Dinge", "M", "Wir zeigen dir heute drei Dinge. Einzeln einblenden. Zum Schluss den Loop öffnen: Warum es sogar ein Riesenvorteil ist, wenn du noch nie mit KI gearbeitet hast. Das lösen wir in Teil 3 auf.", 5,
+stufen("Heute · Drei Dinge", "M", "Wir zeigen dir heute drei Dinge. Einzeln einblenden. Zum Schluss den Loop öffnen: Warum du kein Technik-Profi sein musst, um dieses System zu nutzen. Das lösen wir in Teil 3 auf.", 5,
        lambda k: eyebrow("Heute zeigen wir dir") + h2(f"Drei Dinge für dein {m('KI-Content-System.')}", 84)
        + reihe(*[karte(tt, "", "mint", f"0{j + 1}", sichtbar=k > j + 1, size=42) for j, tt in enumerate(heute_drei)], hoehe=BOX_H)
        + f'<div style="margin-top:36px;{unsichtbar(k >= 5)}">'
-       + pille(f"Und warum es ein {w('Riesenvorteil')} ist, wenn du noch nie mit KI gearbeitet hast.") + "</div>")
+       + pille(f"Warum du {w('kein Technik-Profi')} sein musst, um dieses System zu nutzen!") + "</div>")
 
 # ---- Teil 1 · Warum jetzt ---------------------------------------------------------------------------------
 frust = ["Der Algorithmus hat sich verändert.", "Die Impressions sind eingebrochen.",
@@ -1938,16 +1941,20 @@ def screen_oder_offen(name, text, hoehe=BOX_H):
     """Screenshot aus deck/referenzen/screens/ (nur privat), sonst ein Platzhalter."""
     datei = WURZEL / "deck" / "referenzen" / "screens" / f"{name}.png"
     if PRIVAT and datei.exists():
-        return (f'<div style="flex:1;display:flex;justify-content:center"><img src="{bild(datei, hoehe * 2)}" alt="" '
-                f'style="height:{hoehe}px;width:auto;border-radius:22px;box-shadow:0 30px 60px -25px #000"></div>')
+        return (f'<div style="flex:1;min-width:0;display:flex;align-items:center;justify-content:center"><img src="{bild(datei, hoehe * 2)}" alt="" '
+                f'style="max-height:{hoehe}px;width:100%;height:auto;object-fit:contain;border-radius:22px;box-shadow:0 30px 60px -25px #000"></div>')
     return offen(text, "1", 24)
 
 
-# Alex 02.12.: Kundenbeispiel Instagram, Profil und Beitrag (Screenshots nur privat)
-neu("Kundenbeispiel · Reaktion", "A", f"Kundenbeispiel {r('rebecca', 'name')}: Sie war frustriert vom Thema Content. Heute ist sie mit ihrem Thema erfolgreich auf Instagram. Links ihr Profil, rechts ihre Reels und die Aufrufe.",
-    eyebrow("Kundenbeispiel") + h2(f"Ihr Profil. {m('Und die Reichweite ihrer Reels.')}", 84)
-    + reihe(screen_oder_offen("rebecca_instagram_profil", f"{r('rebecca', 'name')}: Instagram-Profil mit Followerzahl (Screenshot)"),
-            screen_oder_offen("rebecca_instagram_beitrag", f"{r('rebecca', 'name')}: Reels mit Aufrufen (Screenshot)"), hoehe=BOX_H))
+# Michael 02.12.: Rebecca mit zwei Belegen, links LinkedIn, rechts Instagram (Screenshots nur privat)
+neu("Kundenbeispiel · Reaktion", "A", f"Kundenbeispiel {r('rebecca', 'name')}: Sie war frustriert vom Thema Content. Heute ist sie mit ihrem Thema erfolgreich. Links ein LinkedIn-Beitrag mit über 110.000 Impressionen, rechts ihr Instagram-Profil mit über 10.000 Followern, ein Reel mit 146.000 Aufrufen.",
+    eyebrow(f"Kundenbeispiel {r('rebecca', 'name')}") + h2(f"Auf LinkedIn. {m('Und auf Instagram.')}", 84)
+    # Instagram-Screenshot ist hochkant: eigene Spalte in voller Höhe, LinkedIn nimmt den Rest
+    + f'<div style="margin-top:40px;display:flex;align-items:center;gap:70px;height:760px">'
+    + screen_oder_offen("rebecca_linkedin_beitrag", f"{r('rebecca', 'name')}: LinkedIn-Beitrag mit Impressionen (Screenshot)", 760)
+    + f'<div style="flex:0 0 420px;height:760px;display:flex">'
+    + screen_oder_offen("rebecca_instagram_profil", f"{r('rebecca', 'name')}: Instagram-Profil, Reel mit über 100.000 Aufrufen markiert (Screenshot)", 760)
+    + '</div></div>')
 
 # ---- Teil 3 · Ganz einfach (Liste Michael 22.11.) --------------------------------------------------------------
 neu("Nur der richtige Prompt", "M", "Jetzt denkst du vielleicht: Dann brauche ich also nur den richtigen Prompt.",
@@ -2090,7 +2097,8 @@ ABLAUF = [
     ("Ein weiteres Jahr", "alle"), ("Zwei Optionen", "alle"), ("Woran es scheitert", "alle"), ("Ergebnis zuerst", "alle"),
     ("Der Weg", "alle"), ("Stimmen · Umsetzungsbegleitung", "alle"), ("Einmal aufbauen", "alle"),
     ("Drei Cases", "alle"), ("Marktanker", "alle"), ("Ja-Kette", "alle"), ("Dein Invest", "alle"), ("Garantie 2027", "alle"), ("Kalender offen", "alle"),
-    ("Proof · Gruppen-Chat", "alle"), ("Referenz nach Invest", "alle"),
+    # Michael 02.12.: Gruppen-Chat ausgeblendet, bei Barbara die Stufe „Satz von vorher“ übersprungen
+    ("Referenz nach Invest", [1, 3]),
     # 10. Qualifizieren, Kalender, Boni, Code, Schluss (wie 27.10.)
     ("So läuft dein Call ab", "alle"), ("Boni nach Einwand", "alle"), ("Buch dir keinen Call, wenn", "alle"),
     ("Code einlösen", "alle"), ("Live Q&A", "alle"),
