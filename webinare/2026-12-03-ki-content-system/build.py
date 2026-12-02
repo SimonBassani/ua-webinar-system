@@ -380,7 +380,7 @@ QR_OBEN_STIL = "position:absolute;top:88px;right:96px"
 
 
 def qr_code(groesse, link=True, link_size=18):
-    """QR-Code zum Strategie-Call (https://calendly.com/unternehmensathleten/system), optional mit Link darunter."""
+    """QR-Code zum Strategie-Call (https://calendly.com/unternehmensathleten/first-mover), optional mit Link darunter."""
     img = (f'<img src="{bild(BILDER / "qr-strategie-call.png", 600)}" alt="QR-Code Strategie-Call" '
            f'style="width:{groesse}px;height:{groesse}px;border-radius:{max(10, groesse // 16)}px;display:block">')
     if not link:
@@ -609,7 +609,7 @@ def umsatz_beleg(hoehe):
             f'justify-content:center;{MONO}font-size:20px;color:{GELB}">SCREENSHOT UMSATZ</div>')
 
 
-stufen("Case-Teaser", "A", f"Nur einer, als Vorgriff. {r('caro_moritz', 'name')} kamen mit {r('caro_moritz', 'vorher')} im Monat zu uns. Heute sind es {kc('caro_moritz', 'heute')}. {kc('caro_moritz', 'follower')}. Der Hebel: {kc('caro_moritz', 'hebel')}. Am Ende zeigen wir euch, was sich konkret verändert hat.", 2,
+stufen("Case-Teaser", "A", f"Nur einer, als Vorgriff. {r('caro_moritz', 'name')} kamen mit {r('caro_moritz', 'vorher')} im Monat zu uns. Heute sind es {kc('caro_moritz', 'heute')}. {kc('caro_moritz', 'follower')}. Der Hebel: {kc('caro_moritz', 'hebel')}.", 2,
        lambda k: f'<div style="margin-top:30px;display:flex;align-items:center;gap:70px;flex:1">{ref_foto("caro_moritz", 340)}'
        f'<div style="flex:1">' + h2(f'<span style="white-space:nowrap">{r("caro_moritz", "name")}</span>', 64, 0)
        + f'<div style="margin-top:8px;font-size:28px;color:#8C8780">{kc("caro_moritz", "rolle")}</div>'
@@ -621,7 +621,7 @@ stufen("Case-Teaser", "A", f"Nur einer, als Vorgriff. {r('caro_moritz', 'name')}
        + f'<div style="{unsichtbar(k >= 2)}margin-top:24px;padding-top:18px;border-top:1px solid #34322F"><div style="{MONO}font-size:16px;letter-spacing:.14em;color:{MINT}">DER HEBEL</div>'
          f'<div style="margin-top:8px;font-size:30px;color:#E4E0D8">{kc("caro_moritz", "hebel")}</div></div>'
        + f'<div style="{unsichtbar(k >= 2)}margin-top:26px">{umsatz_beleg(130)}</div>'
-       + sub("Am Ende zeigen wir dir, was sich konkret verändert hat.", 30, 26) + "</div></div>")
+       + "</div></div>")  # Michael 02.12.: Satz „Am Ende zeigen wir dir …“ gestrichen
 
 agenda = [("01", "Foundation", "Wo du wirklich stehst und was du verkaufst."),
           ("02", "Voller Kalender", "Qualifizierte Gespräche mit Framework, geplant statt erhofft."),
@@ -1152,7 +1152,7 @@ neu("Kalender offen", "A", "QR-Code zum ersten Mal, vor den Boni. Ab sofort ist 
     '<span style="width:8px;height:8px;border-radius:50%;background:#FFFFFF;animation:mintPulse 1.4s infinite"></span>Nur noch 5 von 10 verfügbar!</div>'
     f'<div style="margin-top:38px;{MONO}font-size:22px;line-height:1.5;color:#B4AFA6">Kein Verkaufsgespräch. Kein Risiko. Du kennst den Deal. Jetzt geht’s nur darum, {m("ob es für dich passt.")}</div></div>'
     '<div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:22px">'
-    # QR-Code führt auf https://calendly.com/unternehmensathleten/system (mit zxing geprüft)
+    # QR-Code führt auf https://calendly.com/unternehmensathleten/first-mover (mit zxing geprüft)
     + qr_code(560, link_size=22) + '</div>',
     "padding:100px 80px;background:linear-gradient(120deg, #0D0D0D 0%, #10241A 100%);display:flex;align-items:center;justify-content:center;gap:100px;position:relative;overflow:hidden")
 
@@ -1700,12 +1700,6 @@ stufen("Drei Aufgaben", "M", "Content hat drei Aufgaben. Aufgabe 1: Reichweite. 
        + f'<div style="margin-top:40px;{unsichtbar(k >= 5)}">'
        + pille(f"Die meisten posten nur Content für Vertrauen.<br>{w('Deshalb bleibt es bei ein paar Likes. Selten Kommentare. Und wenig Reichweite.')}", CORAL) + "</div>")
 
-stufen("Aufgaben als Beitrag", "M", "So sieht jede Aufgabe als Beitrag aus. Je ein fertiges Beispiel, keine Live-Demo.", 4,
-       lambda k: eyebrow("Drei Aufgaben, drei Beiträge") + h2(f"So sieht jede Aufgabe {m('als Beitrag')} aus.", 84)
-       + reihe(*[karte(t_, "", "neutral", f"Aufgabe {j + 1}", sichtbar=k > j + 1, size=40,
-                       fuss=offen(f"Fertiges Beispiel: {t_}-Beitrag (Screenshot)", "1", 20))
-                 for j, (t_, _) in enumerate(aufgaben)], hoehe=BOX_H))
-
 stufen("Kette · 1 Million", "M", "So ist bei uns aus diesem Zusammenspiel eine Million Umsatz geworden. Die Kette in einem Bild.", 2,
        lambda k: eyebrow("Das Zusammenspiel") + h2(f"So ist bei uns daraus {m('eine Million Umsatz')} geworden.", 84)
        + f'<div style="{unsichtbar(k >= 2)}flex:0 0 auto;display:flex;margin-top:50px;height:560px">'
@@ -1930,6 +1924,28 @@ neu("Quiz · Von Hand", "A", "Quiz im Chat: Welcher davon ist von Hand geschrieb
     + reihe(*[mit_label(f"Beitrag {i}", MINT, beitrag(t, size=19)) for i, t in ((1, ALEX_SELBSTBILD), (2, ALEX_MEDITATION), (3, ALEX_OUTREACH))], hoehe=540, top=40)
     + f'<div style="margin-top:26px;font-size:32px;color:#B4AFA6">Tippe die Zahl {hell("1–3")} für deine Antwort in den Chat.</div>')
 
+# Michael 02.12.: je Aufgabe ein Beispiel-Beitrag als LinkedIn-Screenshot, Absender unkenntlich, nur der Anfang (Hook) sichtbar.
+# Nachgestellte Beispiele, keine echten Beiträge.
+AUFGABEN_BEITRAEGE = [
+    ("Reichweite", """Unpopuläre Meinung: Das kostenlose Erstgespräch ist der teuerste Fehler, den Coaches und Berater machen.
+Wer seine Zeit verschenkt, zieht genau die Menschen an, die nichts bezahlen wollen.
+Und dann wundern wir uns, warum der Kalender voll ist und das Konto leer.
+Warum ich das so hart sage:"""),
+    ("Vertrauen", """Die meisten Angebote scheitern nicht am Invest. Sie scheitern an einem unklaren Ergebnis.
+Wenn dein Kunde nach dem Gespräch nicht in einem Satz sagen kann, was er am Ende hat, kauft er nicht.
+So formulierst du dein Ergebnis in drei Schritten:
+1. Wo steht dein Kunde heute?"""),
+    ("Anfragen", """Ich habe die Vorlage aufgeschrieben, mit der wir jeden Beitrag bauen, der Anfragen bringt.
+Kein Theorie-PDF. Genau die Struktur, die wir selbst jede Woche nutzen.
+Kommentiere mit „VORLAGE“ und ich schicke sie dir per Nachricht.
+Was drinsteht:"""),
+]
+stufen("Aufgaben als Beitrag", "M", "So sieht jede Aufgabe als Beitrag aus. Je ein nachgestelltes Beispiel, nur der Anfang ist zu sehen, denn es geht um den Hook. "
+       "Reichweite: eine Meinung, bei der jeder mitreden will. Vertrauen: ein Experten-Beitrag mit klarem Nutzen. Anfragen: ein Leadmagnet, kommentiere mit VORLAGE.", 4,
+       lambda k: eyebrow("Drei Aufgaben, drei Beiträge") + h2(f"So sieht jede Aufgabe {m('als Beitrag')} aus.", 84)
+       + reihe(*[mit_label(f"Aufgabe {j + 1} · {t_}", MINT, beitrag(text, autor=False, size=27), sichtbar=k > j + 1)
+                 for j, (t_, text) in enumerate(AUFGABEN_BEITRAEGE)], hoehe=640, top=40))
+
 stufen("Nicht im Prompt", "A", "Was macht den Unterschied? Pause. Das, was die KI über dich weiß.", 2,
        lambda k: eyebrow("Der Unterschied") + h2(f"Was macht {c('den Unterschied?')}", 96, 30)
        + f'<div style="{unsichtbar(k >= 2)}">' + h2(f"Das, was die KI {m('über dich weiß.')}", 96, 40) + "</div>", STIL_MITTE)
@@ -1946,15 +1962,36 @@ def screen_oder_offen(name, text, hoehe=BOX_H):
     return offen(text, "1", 24)
 
 
-# Michael 02.12.: Rebecca mit zwei Belegen, links LinkedIn, rechts Instagram (Screenshots nur privat)
-neu("Kundenbeispiel · Reaktion", "A", f"Kundenbeispiel {r('rebecca', 'name')}: Sie war frustriert vom Thema Content. Heute ist sie mit ihrem Thema erfolgreich. Links ein LinkedIn-Beitrag mit über 110.000 Impressionen, rechts ihr Instagram-Profil mit über 10.000 Followern, ein Reel mit 146.000 Aufrufen.",
-    eyebrow(f"Kundenbeispiel {r('rebecca', 'name')}") + h2(f"Auf LinkedIn. {m('Und auf Instagram.')}", 84)
-    # Instagram-Screenshot ist hochkant: eigene Spalte in voller Höhe, LinkedIn nimmt den Rest
-    + f'<div style="margin-top:40px;display:flex;align-items:center;gap:70px;height:760px">'
-    + screen_oder_offen("rebecca_linkedin_beitrag", f"{r('rebecca', 'name')}: LinkedIn-Beitrag mit Impressionen (Screenshot)", 760)
-    + f'<div style="flex:0 0 420px;height:760px;display:flex">'
-    + screen_oder_offen("rebecca_instagram_profil", f"{r('rebecca', 'name')}: Instagram-Profil, Reel mit über 100.000 Aufrufen markiert (Screenshot)", 760)
-    + '</div></div>')
+def beleg_bild(name, hoehe, text):
+    """Kleiner Screenshot als Beleg (nur privat, aus deck/referenzen/screens/), sonst ein gestrichelter Platzhalter."""
+    datei = WURZEL / "deck" / "referenzen" / "screens" / f"{name}.png"
+    if PRIVAT and datei.exists():
+        return (f'<img src="{bild(datei, hoehe * 2)}" alt="" style="height:{hoehe}px;width:auto;display:block;border-radius:20px;'
+                f'box-shadow:0 30px 60px -25px #000">')
+    return (f'<div style="height:{hoehe}px;width:{round(hoehe * 1.8)}px;border:3px dashed {GELB};border-radius:20px;display:flex;align-items:center;'
+            f'justify-content:center;text-align:center;padding:10px;{MONO}font-size:18px;color:{GELB}">{text}</div>')
+
+
+def kcp(key, feld, platzhalter):
+    """Wie kc(), aber mit eigenem Platzhalter für den öffentlichen Bau."""
+    return REF[key].get(f"kc_{feld}") or platzhalter
+
+
+# Michael 02.12.: Rebecca aufgebaut wie Caro & Moritz (Foto, Kernaussage, Hebel, Belege darunter). Texte nur in der privaten Datei.
+stufen("Kundenbeispiel · Reaktion", "A", f"Kundenbeispiel {r('rebecca', 'name')}: {kcp('rebecca', 'rolle', '[Rolle]')}. Zeit ist ihre knappste Ressource. "
+       f"Sie hatte täglich nicht mehr als {kcp('rebecca', 'zeit', '[Zeit]')} für ihr Business. Der Hebel: {kcp('rebecca', 'hebel', '[Der Hebel]')} "
+       "Darunter die Belege: ein LinkedIn-Beitrag mit über 110.000 Impressionen und zwei Reels mit 146.000 und 23.600 Aufrufen.", 2,
+       lambda k: f'<div style="margin-top:30px;display:flex;align-items:center;gap:70px;flex:1">{ref_foto("rebecca", 340)}'
+       f'<div style="flex:1">' + h2(f'<span style="white-space:nowrap">{r("rebecca", "name")}</span>', 64, 0)
+       + f'<div style="margin-top:8px;font-size:28px;color:#8C8780">{kcp("rebecca", "rolle", "[Rolle]")}</div>'
+       + f'<div style="margin-top:22px;font-size:120px;font-weight:700;color:{MINT};white-space:nowrap;line-height:1">{kcp("rebecca", "zeit", "[Zeit]")}</div>'
+       f'<div style="margin-top:12px;font-size:30px;color:#B4AFA6">{kcp("rebecca", "zeit_text", "[pro Tag für ihr Business]")}</div>'
+       + f'<div style="{unsichtbar(k >= 2)}margin-top:24px;padding-top:18px;border-top:1px solid #34322F"><div style="{MONO}font-size:16px;letter-spacing:.14em;color:{MINT}">DER HEBEL</div>'
+         f'<div style="margin-top:8px;font-size:30px;color:#E4E0D8">{kcp("rebecca", "hebel", "[Der Hebel]")}</div></div>'
+       + f'<div style="{unsichtbar(k >= 2)}margin-top:26px;display:flex;align-items:flex-end;gap:28px">'
+       + beleg_bild("rebecca_linkedin_beitrag", 220, "SCREENSHOT LINKEDIN")
+       + beleg_bild("rebecca_instagram_reels", 220, "SCREENSHOT INSTAGRAM") + "</div>"
+       + "</div></div>")
 
 # ---- Teil 3 · Ganz einfach (Liste Michael 22.11.) --------------------------------------------------------------
 neu("Nur der richtige Prompt", "M", "Jetzt denkst du vielleicht: Dann brauche ich also nur den richtigen Prompt.",
@@ -2085,7 +2122,7 @@ ABLAUF = [
     # 6. Teil 2 · Klingt das nach mir?
     ("Kapitel 2", "alle"), ("Klingt nach KI", "alle"), ("Bei diesen schon", "alle"), ("Kennt dich nicht", "alle"),
     ("Deine Stimme", "alle"), ("Gleiche KI", "alle"), ("Quiz · Von Hand", "alle"), ("Nicht im Prompt", "alle"), ("Wer gewinnt", "alle"),
-    ("Kundenbeispiel · Reaktion", "alle"),   # Alex 02.12.: wieder drin, jetzt als Kundenbeispiel Instagram
+    ("Kundenbeispiel · Reaktion", "alle"),   # Alex 02.12.: wieder drin; Michael 02.12.: Aufbau wie Caro & Moritz
     # 7. Teil 3 · Ganz einfach
     ("Kapitel 3", "alle"), ("Nur der richtige Prompt", "alle"), ("Freelancer oder Mitarbeiter", "alle"), ("Technik und Pflege", "alle"),
     ("Denkfehler · KI-Content", "alle"), ("Zoom gefunden", "alle"), ("Keine Erfahrung · Vorteil", "alle"), ("Du chattest", "alle"), ("Chat-Demo · Eingabe", "alle"), ("Chat-Demo · Wissen", "alle"), ("Chat-Demo · Formate", "alle"), ("Chat-Demo · Hooks", "alle"), ("Chat-Demo · LinkedIn", "alle"), ("Chat-Demo · Abschicken", "alle"), ("Chat-Demo · Lernen", "alle"), ("Die Rechnung", "alle"),
@@ -2096,9 +2133,8 @@ ABLAUF = [
     # 9. Pitch (wie 27.10., Angebot noch nicht neu)
     ("Ein weiteres Jahr", "alle"), ("Zwei Optionen", "alle"), ("Woran es scheitert", "alle"), ("Ergebnis zuerst", "alle"),
     ("Der Weg", "alle"), ("Stimmen · Umsetzungsbegleitung", "alle"), ("Einmal aufbauen", "alle"),
-    ("Drei Cases", "alle"), ("Marktanker", "alle"), ("Ja-Kette", "alle"), ("Dein Invest", "alle"), ("Garantie 2027", "alle"), ("Kalender offen", "alle"),
-    # Michael 02.12.: Gruppen-Chat ausgeblendet, bei Barbara die Stufe „Satz von vorher“ übersprungen
-    ("Referenz nach Invest", [1, 3]),
+    ("Social Proof früh", "alle"), ("Marktanker", "alle"), ("Ja-Kette", "alle"), ("Dein Invest", "alle"), ("Garantie 2027", "alle"), ("Kalender offen", "alle"),
+    # Michael 02.12.: Gruppen-Chat und „Referenz nach Invest“ (Barbara) gestrichen
     # 10. Qualifizieren, Kalender, Boni, Code, Schluss (wie 27.10.)
     ("So läuft dein Call ab", "alle"), ("Boni nach Einwand", "alle"), ("Buch dir keinen Call, wenn", "alle"),
     ("Code einlösen", "alle"), ("Live Q&A", "alle"),
@@ -2143,7 +2179,7 @@ AUSSAGE_FOLIEN = {"Hook", "Zustand · Kalender", "Zustand · LinkedIn", "Umfrage
                   "Anfänger im Vorteil"}
 KOPF_AUSNAHMEN = {"Titel", "First Mover · Chance", "First Mover · Ankündigung", "Video · Unternehmensathlet", "Deal", "Code merken", "Kein System", "Wendepunkt",
                   "Vertrauen braucht Zeit?", "Von Hand schneller", "KI klingt nach KI", "Likes, keine Kunden", "Nie LinkedIn", "Klingt nach KI", "Kennt dich nicht", "Wer gewinnt",
-                  "Nur der richtige Prompt", "Technik und Pflege", "Bedienen ist leicht", "Platzhalter Einstieg", "Case-Teaser", "Einmal aufbauen", "Marktanker", "Dein Invest", "Garantie 2027",
+                  "Nur der richtige Prompt", "Technik und Pflege", "Bedienen ist leicht", "Platzhalter Einstieg", "Case-Teaser", "Kundenbeispiel · Reaktion", "Einmal aufbauen", "Marktanker", "Dein Invest", "Garantie 2027",
                   "Kalender offen", "Proof · Gruppen-Chat", "Referenz nach Invest", "Code einlösen", "Boni nach Einwand", "Live Q&A"}
 EYEBROW_ANFANG = re.compile(r"<div style=\"[^\"]*font-size:15px;letter-spacing:\.16em;text-transform:uppercase[^\"]*\">[^<]*</div>")
 
