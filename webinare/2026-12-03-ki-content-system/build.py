@@ -1602,6 +1602,26 @@ stufen("Schreibwerkzeuge", "M", "KI nicht als große Revolution verkaufen, sonde
                  .replace("flex:1;", "flex:1;min-width:0;", 1).replace("padding:44px 38px", "padding:40px 26px", 1)
                  for j, (t_, txt) in enumerate(werkzeuge)], gap=20, top=44, hoehe=BOX_H), STIL_MITTE)
 
+
+# Michael 02.12.: nach „Halbtagsjob“ der Rückgriff auf die Schreibwerkzeuge, Computer → KI
+def werkzeug_gross(j, art, sichtbar):
+    titel, txt = werkzeuge[j]
+    rahmen = f"border:1.5px solid {MINT};box-shadow:0 0 80px -30px rgba(125,219,166,.6)" if art == "mint" else "border:1px solid #34322F"
+    return (f'<div style="{"" if sichtbar else "visibility:hidden;"}flex:1;min-width:0;background:#131312;{rahmen};border-radius:26px;padding:26px;'
+            f'display:flex;flex-direction:column;gap:18px"><img src="{bild(BILDER / WERKZEUG_FOTO[j], 900)}" alt="" '
+            f'style="display:block;width:100%;flex:1;min-height:0;object-fit:cover;border-radius:16px">'
+            f'<div style="font-size:48px;font-weight:700;color:{MINT if art == "mint" else "#F2EFE9"}">{titel}</div>'
+            f'<div style="font-size:28px;color:#B4AFA6;margin-top:-8px">{txt}</div></div>')
+
+
+stufen("Computer zu KI", "M", "Erinnerst du dich an die Schreibwerkzeuge? Feder, Kugelschreiber, Schreibmaschine, Computer. "
+       "Da ist es doch klar, dass früher oder später alle auf KI wechseln werden.", 2,
+       lambda k: eyebrow("Wie wir schreiben") + h2(f"Da ist es doch klar, dass früher oder später {m('alle auf KI wechseln werden.')}", 70)
+       + f'<div style="margin-top:120px;display:flex;align-items:center;gap:40px;height:540px">'
+       + werkzeug_gross(3, "neutral", True)
+       + f'<div style="{unsichtbar(k >= 2)}font-size:110px;color:{MINT};flex:0 0 auto">→</div>'
+       + werkzeug_gross(4, "mint", k >= 2) + "</div>")
+
 stufen("Von Hand schneller", "M", "Beim Computer gab es immer den Einwand: Wozu? Ich schreibe von Hand viel schneller, viel besser. Viele machen ihren Kalender heute noch auf Papier statt in Outlook. Am Anfang war der Computer für dich auch neu. Heute gehst du selbstverständlich damit um. Genauso wird es mit KI.", 2,
        lambda k: zitat(f"„Ich schreibe von Hand {c('viel schneller.')}“ <span style=\"{unsichtbar(k >= 2)}\">Heute schreibst du {m('selbstverständlich am Computer.')}</span>", 88), STIL_MITTE)
 
@@ -2045,26 +2065,33 @@ def kanal_logo(name):
         "Instagram": '<rect x="3" y="3" width="18" height="18" rx="5.5" stroke="#F4F2EC" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="4.2" stroke="#F4F2EC" stroke-width="2" fill="none"/><circle cx="17.3" cy="6.7" r="1.2" fill="#F4F2EC"/>',
         "Facebook": '<circle cx="12" cy="12" r="9.5" fill="#F4F2EC"/><path d="M13.3 21.4V14h2.4l.4-2.8h-2.8V9.6c0-.8.3-1.4 1.4-1.4h1.5V5.7c-.3 0-1.2-.1-2.2-.1-2.2 0-3.6 1.3-3.6 3.7v1.9H8v2.8h2.4v7.4" fill="#0D0D0D"/>',
         "Newsletter": '<rect x="2.5" y="5" width="19" height="14" rx="2.5" stroke="#F4F2EC" stroke-width="2" fill="none"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5" stroke="#F4F2EC" stroke-width="2" fill="none" stroke-linejoin="round"/>',
+        "Podcast": '<rect x="8.5" y="2.5" width="7" height="12" rx="3.5" stroke="#F4F2EC" stroke-width="2" fill="none"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7" stroke="#F4F2EC" stroke-width="2" fill="none" stroke-linecap="round"/>',
+        "Blog": '<path d="M6 2.5h8.5L19 7v14.5H6z" stroke="#F4F2EC" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M9 11h7M9 14.5h7M9 18h4.5" stroke="#F4F2EC" stroke-width="2" stroke-linecap="round"/>',
     }[name]
     return (f'<span style="display:inline-flex;align-items:center;gap:12px;padding:10px 20px 10px 14px;border-radius:999px;'
             f'background:rgba(125,219,166,.1);border:1px solid rgba(125,219,166,.35);font-size:24px;font-weight:500;color:#F4F2EC">'
             f'<svg width="34" height="34" viewBox="0 0 24 24">{zeichen}</svg>{name}</span>')
 
 
-stufen("Die Rechnung", "M", "Die Rechnung. Vorher: ein bis zwei Stunden jeden Tag, 10 bis 14 Stunden jede Woche. Nachher: 60 Minuten rein, beliebig viele Beiträge raus. Den Rest erledigt das System. Für LinkedIn, Instagram, Facebook, deinen Newsletter und mehr.", 4,
+stufen("Die Rechnung", "M", "Die Rechnung. Vorher: ein bis zwei Stunden jeden Tag, 10 bis 14 Stunden jede Woche. Nachher: 60 Minuten rein, beliebig viele Beiträge raus. Den Rest erledigt das System. Für LinkedIn, Instagram, Facebook, deinen Newsletter, Podcast, Blog und mehr.", 4,
        lambda k: eyebrow("Die Rechnung") + h2(f"60 Minuten rein. {m('Beliebig viele Beiträge raus.')}", 72)
        + reihe(karte("1 bis 2 Stunden jeden Tag.", "10 bis 14 Stunden jede Woche.", "coral", "Vorher · ohne System", sichtbar=k >= 2, size=52, text_size=34),
                karte("Unter 1 Stunde Input.", "Den Rest erledigt das System.", "mint", "Nachher · mit dem System", sichtbar=k >= 3, size=52, text_size=34,
                      fuss=f'<div style="{unsichtbar(k >= 4)}display:flex;flex-wrap:wrap;gap:12px">'
-                          + "".join(kanal_logo(n) for n in ("LinkedIn", "Instagram", "Facebook", "Newsletter")) + "</div>"),
+                          + "".join(kanal_logo(n) for n in ("LinkedIn", "Instagram", "Facebook", "Newsletter", "Podcast", "Blog")) + "</div>"),
                hoehe=440))
 
-neu("Kundenbeispiel · Technik", "M", f"Kundenbeispiel {r('barbara', 'name')}: kein Technik-Mensch, und das System läuft. Zitat vorlesen: {kc('barbara', 'zitat_kurz')}",
-    eyebrow("Kundenbeispiel") + h2(f"Kein Technik-Mensch. {m('Und das System läuft.')}", 84)
-    + f'<div style="margin-top:50px;display:flex;align-items:center;gap:70px;height:440px">{ref_foto("barbara", 320)}'
-      f'<div style="flex:1"><div style="font-size:52px;line-height:1.3;font-weight:600">„{kc("barbara", "zitat_kurz")}“</div>'
-      f'<div style="margin-top:28px;font-size:34px;font-weight:700">{r("barbara", "name")}</div>'
-      f'<div style="margin-top:6px;font-size:26px;color:#8C8780">{kc("barbara", "drei_rolle")}</div></div></div>')
+# Michael 02.12.: Barbara aufgebaut wie Caro & Moritz bzw. Rebecca. Texte nur in der privaten Datei.
+stufen("Kundenbeispiel · Technik", "M", f"Kundenbeispiel {r('barbara', 'name')}: {kcp('barbara', 'rolle', '[Start]')}. "
+       f"Auf Instagram auf {kcp('barbara', 'zahl', '[Zahl]')} Follower gewachsen. {kcp('barbara', 'technik', '[Technik]')}", 2,
+       lambda k: f'<div style="margin-top:30px;display:flex;align-items:center;gap:70px;flex:1">{ref_foto("barbara", 340)}'
+       f'<div style="flex:1">' + h2(f'<span style="white-space:nowrap">{r("barbara", "name")}</span>', 64, 0)
+       + f'<div style="margin-top:8px;font-size:28px;color:#8C8780">{kcp("barbara", "rolle", "[Start]")}</div>'
+       + f'<div style="margin-top:22px;font-size:120px;font-weight:700;color:{MINT};white-space:nowrap;line-height:1">{kcp("barbara", "zahl", "[Zahl]")}</div>'
+       f'<div style="margin-top:12px;font-size:30px;color:#B4AFA6">{kcp("barbara", "zahl_text", "[Follower auf Instagram]")}</div>'
+       + f'<div style="{unsichtbar(k >= 2)}margin-top:28px;padding-top:20px;border-top:1px solid #34322F"><div style="{MONO}font-size:16px;letter-spacing:.14em;color:{MINT}">UND DIE TECHNIK?</div>'
+         f'<div style="margin-top:10px;font-size:36px;line-height:1.35;color:#E4E0D8">{kcp("barbara", "technik", "[Technik]")}</div></div>'
+       + "</div></div>")
 
 stufen("Bedienen ist leicht", "M", "Bedienen ist leicht. Und aufbauen musst du es nicht allein. Das machen wir gemeinsam. Überleitung zum Angebot.", 2,
        lambda k: zitat(f"Bedienen ist leicht. <span style=\"{unsichtbar(k >= 2)}\">{m('Aufbauen machen wir gemeinsam.')}</span>", 100), STIL_MITTE)
@@ -2134,7 +2161,7 @@ ABLAUF = [
     ("KI ersetzt nichts", "alle"), ("Heute · Drei Dinge", "alle"), ("Case-Teaser", "alle"), ("Für wen das ist", "alle"),
     # 5. Teil 1 · So wirkt Content, Kette am Ende, Überleitung
     ("Kapitel 1", "alle"), ("Likes, keine Kunden", "alle"), ("Drei Aufgaben", "alle"), ("Aufgaben als Beitrag", "alle"),
-    ("Content bringt Kunden", "alle"), ("Wer schreibt das?", "alle"), ("Nie LinkedIn", "alle"), ("Halbtagsjob", "alle"),
+    ("Content bringt Kunden", "alle"), ("Wer schreibt das?", "alle"), ("Nie LinkedIn", "alle"), ("Halbtagsjob", "alle"), ("Computer zu KI", "alle"),
     # 6. Teil 2 · Klingt das nach mir?
     ("Kapitel 2", "alle"), ("Klingt nach KI", "alle"), ("Bei diesen schon", "alle"), ("Kennt dich nicht", "alle"),
     ("Deine Stimme", "alle"), ("Gleiche KI", "alle"), ("Quiz · Von Hand", "alle"), ("Nicht im Prompt", "alle"), ("Wer gewinnt", "alle"),
@@ -2148,7 +2175,7 @@ ABLAUF = [
     ("Reichweite", "alle"),
     # 9. Pitch (wie 27.10., Angebot noch nicht neu)
     ("Ein weiteres Jahr", "alle"), ("Zwei Optionen", "alle"), ("Woran es scheitert", "alle"), ("Ergebnis zuerst", "alle"),
-    ("Der Weg", "alle"), ("Stimmen · Umsetzungsbegleitung", "alle"), ("Einmal aufbauen", "alle"),
+    ("Der Weg", "alle"), ("Einmal aufbauen", "alle"), ("Stimmen · Umsetzungsbegleitung", "alle"),
     ("Social Proof früh", "alle"), ("Marktanker", "alle"), ("Ja-Kette", "alle"), ("Dein Invest", "alle"), ("Garantie 2027", "alle"), ("Kalender offen", "alle"),
     # Michael 02.12.: Gruppen-Chat und „Referenz nach Invest“ (Barbara) gestrichen
     # 10. Qualifizieren, Kalender, Boni, Code, Schluss (wie 27.10.)
@@ -2195,7 +2222,7 @@ AUSSAGE_FOLIEN = {"Hook", "Zustand · Kalender", "Zustand · LinkedIn", "Umfrage
                   "Anfänger im Vorteil"}
 KOPF_AUSNAHMEN = {"Titel", "First Mover · Chance", "First Mover · Ankündigung", "Video · Unternehmensathlet", "Deal", "Code merken", "Kein System", "Wendepunkt",
                   "Vertrauen braucht Zeit?", "Von Hand schneller", "KI klingt nach KI", "Likes, keine Kunden", "Nie LinkedIn", "KI macht es schlimmer", "Klingt nach KI", "Kennt dich nicht", "Wer gewinnt",
-                  "Nur der richtige Prompt", "Technik und Pflege", "Bedienen ist leicht", "Platzhalter Einstieg", "Case-Teaser", "Kundenbeispiel · Reaktion", "Einmal aufbauen", "Marktanker", "Dein Invest", "Garantie 2027",
+                  "Nur der richtige Prompt", "Technik und Pflege", "Bedienen ist leicht", "Platzhalter Einstieg", "Case-Teaser", "Kundenbeispiel · Reaktion", "Kundenbeispiel · Technik", "Einmal aufbauen", "Marktanker", "Dein Invest", "Garantie 2027",
                   "Kalender offen", "Proof · Gruppen-Chat", "Referenz nach Invest", "Code einlösen", "Boni nach Einwand", "Live Q&A"}
 EYEBROW_ANFANG = re.compile(r"<div style=\"[^\"]*font-size:15px;letter-spacing:\.16em;text-transform:uppercase[^\"]*\">[^<]*</div>")
 
